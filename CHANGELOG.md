@@ -1,5 +1,11 @@
 # @lokalise/fastify-extras
 
+## 36.1.0
+
+### Minor Changes
+
+- f153bea: Deprecate `bugsnagPlugin`, `BugsnagConfig`, the re-exported Bugsnag helpers from `@lokalise/error-utils`, `DatadogTransactionManager` and `OpenTelemetryTransactionManager` in favour of `@lokalise/observability`
+
 ## 36.0.3
 
 ### Patch Changes
