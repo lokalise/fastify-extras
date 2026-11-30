@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@amplitude/analytics-node':
         specifier: ^1.5.7
-        version: 1.5.85
+        version: 1.5.87
       '@fastify/error':
         specifier: ^4.2.0
         version: 4.2.1
@@ -141,11 +141,11 @@ packages:
   '@amplitude/analytics-connector@1.7.0':
     resolution: {integrity: sha512-HTnunOzcN+CdJUxdaim3E/CA5xbYRng4rpYvobjzl2ud2BXtpJdRnGuVmPKskYYyUTkz7X6QIOQPYlAgcGaWcg==}
 
-  '@amplitude/analytics-core@2.62.2':
-    resolution: {integrity: sha512-d/9cbmBpZOWbjVBbUN2fEvDvoUYB6GfqgQ+Gt+eFTrz4qAONJbzWsamWP34d+LWYllH5t+l+NUCpJvVvj5aewA==}
+  '@amplitude/analytics-core@2.63.1':
+    resolution: {integrity: sha512-F7SR9x4bA1DeRNubt2ni5UlH6AC62e3ZoXSQYAn3teA+8Xjx3f0LOkGatIvZQMmGmqbjPwGjcQY7r/aCzphvNQ==}
 
-  '@amplitude/analytics-node@1.5.85':
-    resolution: {integrity: sha512-e1Gzs8gooDETI8wsAphO/RdrbTaWVo/HuzaAtLa42i9jzvvhP2u7ZCc35AZIjM+Q5HHzHha1wNEbJZT8Y1ZN9w==}
+  '@amplitude/analytics-node@1.5.87':
+    resolution: {integrity: sha512-A2nK05FEUcGYFMi/laF6LRev56afVLEsawf0e/fx0X0/JIIf46PHyaG5OjkyohRbXtZ0H5i5XJ53j43D2orPOg==}
 
   '@amplitude/analytics-types@2.11.1':
     resolution: {integrity: sha512-wFEgb0t99ly2uJKm5oZ28Lti0Kh5RecR5XBkwfUpDzn84IoCIZ8GJTsMw/nThu8FZFc7xFDA4UAt76zhZKrs9A==}
@@ -1543,8 +1543,8 @@ packages:
     resolution: {integrity: sha512-bk1ZMTwG/Vymx+zPoa28MhNzucFvXJWp3csrSuxuHPSMeUettaCoQ5Jvg07mtC4JGNpcfTwz41oVCnNgBK9+vA==}
     hasBin: true
 
-  postcss@8.5.33:
-    resolution: {integrity: sha512-RVHEU9/Pp1Fnjr/MpAJsZoADukCKhfIi15OunEYiGktIkYLkPVvC1sioWolGDS7XByMTx9m/IGbro0Js13zhnQ==}
+  postcss@8.5.34:
+    resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
   pprof-format@2.4.0:
@@ -1897,7 +1897,7 @@ snapshots:
 
   '@amplitude/analytics-connector@1.7.0': {}
 
-  '@amplitude/analytics-core@2.62.2':
+  '@amplitude/analytics-core@2.63.1':
     dependencies:
       '@amplitude/analytics-connector': 1.7.0
       '@types/zen-observable': 0.8.3
@@ -1905,9 +1905,9 @@ snapshots:
       tslib: 2.9.1
       zen-observable: 0.10.0
 
-  '@amplitude/analytics-node@1.5.85':
+  '@amplitude/analytics-node@1.5.87':
     dependencies:
-      '@amplitude/analytics-core': 2.62.2
+      '@amplitude/analytics-core': 2.63.1
       tslib: 2.9.1
 
   '@amplitude/analytics-types@2.11.1': {}
@@ -3266,7 +3266,7 @@ snapshots:
       sonic-boom: 4.2.1
       thread-stream: 4.2.0
 
-  postcss@8.5.33:
+  postcss@8.5.34:
     dependencies:
       nanoid: 3.3.20
       picocolors: 1.1.1
@@ -3465,7 +3465,7 @@ snapshots:
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
-      postcss: 8.5.33
+      postcss: 8.5.34
       rolldown: 1.2.19
       tinyglobby: 0.2.17
     optionalDependencies:
