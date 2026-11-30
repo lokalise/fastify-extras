@@ -6,8 +6,8 @@ import {
   InternalError as LokaliseInternalError,
   PublicError,
 } from '@lokalise/errors'
-import type { ErrorReport } from '@lokalise/node-core'
 import { InternalError, PublicNonRecoverableError } from '@lokalise/node-core'
+import type { ErrorReport } from '@lokalise/observability'
 import { type FastifyInstance, fastify, type RouteHandlerMethod } from 'fastify'
 import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod'
 import { parseServerSentEvents, type ServerSentEvent } from 'parse-sse'

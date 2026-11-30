@@ -4,7 +4,6 @@ import {
   InternalError as LokaliseInternalError,
   PublicError as LokalisePublicError,
 } from '@lokalise/errors'
-import type { ErrorReporter } from '@lokalise/node-core'
 import {
   isError,
   isInternalError,
@@ -12,6 +11,7 @@ import {
   isPublicNonRecoverableError,
   isStandardizedError,
 } from '@lokalise/node-core'
+import type { ErrorReporter } from '@lokalise/observability'
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import {
   hasZodFastifySchemaValidationErrors,

@@ -1,4 +1,4 @@
-import type { TransactionObservabilityManager } from '@lokalise/node-core'
+import type { TransactionObservabilityManager } from '@lokalise/observability'
 import type { Counter } from '@prometheus-io/client'
 import type { IFastifyMetrics } from 'fastify-metrics'
 

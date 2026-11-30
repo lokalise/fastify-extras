@@ -43,6 +43,7 @@ dependency rather than a peer, and it is imported only when that plugin is regis
 
 - `@fastify/jwt`;
 - `@fastify/swagger`;
+- `@lokalise/observability`;
 - `@opentelemetry/api`;
 - `dd-trace`;
 - `fastify`;
@@ -338,7 +339,7 @@ Add the plugin to your Fastify instance by registering it with the following opt
 - `tracerVersion` (optional), the instrumentation scope version for the tracer. Defaults to `'1.0.0'`;
 - `maxConcurrentSpans` (optional), maximum number of concurrent spans to track. When this limit is reached, the oldest spans will be evicted and automatically ended to prevent leaks. Defaults to `2000`.
 
-The plugin decorates your Fastify instance with an `OpenTelemetryTransactionManager`, which implements the `TransactionObservabilityManager` interface from `@lokalise/node-core`. You can inject and use the following methods:
+The plugin decorates your Fastify instance with an `OpenTelemetryTransactionManager`, which implements the `TransactionObservabilityManager` interface from `@lokalise/observability`. You can inject and use the following methods:
 
 - `start(transactionName, uniqueTransactionKey)`, starts a background span with the provided name and stores it by the unique key. Background spans are always started as root spans, so they never inherit whatever context is active on the caller's async stack. If a span is active when the transaction starts (e.g. a producer traceparent propagated together with a queue job), it is recorded as a span link, so the enqueue -> process relation stays navigable while the transaction keeps its own trace id and its own sampling decision;
 - `startWithGroup(transactionName, uniqueTransactionKey, transactionGroup)`, starts a background span with an additional `transaction.group` attribute;
@@ -410,7 +411,7 @@ Add the plugin to your Fastify instance by registering it with the following opt
 
 - `isEnabled`, if `true` the plugin will create spans using the Datadog tracer.
 
-The plugin decorates your Fastify instance with a `DatadogTransactionManager`, which implements the `TransactionObservabilityManager` interface from `@lokalise/node-core`. You can inject and use the following methods:
+The plugin decorates your Fastify instance with a `DatadogTransactionManager`, which implements the `TransactionObservabilityManager` interface from `@lokalise/observability`. You can inject and use the following methods:
 
 - `start(transactionName, uniqueTransactionKey)`, starts a background span with the provided name and stores it by the unique key;
 - `startWithGroup(transactionName, uniqueTransactionKey, transactionGroup)`, starts a background span with an additional `transaction.group` tag;
@@ -509,7 +510,7 @@ const myErrorResolver: ErrorObjectResolver = (err, correlationID) => {
 You'll also need to provide an `ErrorReporter` instance. This instance should have a `report` method to handle the error reporting logic. For example:
 
 ```typescript
-import { ErrorReporter } from '@lokalise/node-core'
+import { ErrorReporter } from '@lokalise/observability'
 
 const myErrorReporter = new ErrorReporter(/* initialization params */)
 ```
@@ -547,7 +548,7 @@ When an uncaught exception occurs, the plugin:
 
 #### Dependencies
 
-- `@lokalise/node-core`: For error reporting.
+- `@lokalise/observability`: For error reporting.
 
 - `fastify`: The framework this plugin is designed for.
 
