@@ -1,4 +1,4 @@
-import type { CommonLogger } from '@lokalise/node-core'
+import type { CommonLogger } from '@lokalise/observability'
 import {
   type FastifyInstance,
   type FastifyServerOptions,

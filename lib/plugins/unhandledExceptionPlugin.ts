@@ -1,5 +1,5 @@
-import type { ErrorReporter } from '@lokalise/node-core'
 import { InternalError, isError } from '@lokalise/node-core'
+import type { ErrorReporter } from '@lokalise/observability'
 import type { FastifyInstance, FastifyPluginCallback } from 'fastify'
 import fp from 'fastify-plugin'
 import { stdSerializers } from 'pino'

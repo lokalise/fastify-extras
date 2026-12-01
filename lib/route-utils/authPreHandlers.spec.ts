@@ -1,4 +1,4 @@
-import { globalLogger } from '@lokalise/node-core'
+import { globalLogger } from '@lokalise/observability'
 import fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify'
 import { beforeEach, describe } from 'vitest'
 import { createErrorHandler } from '../errors/errorHandler.ts'

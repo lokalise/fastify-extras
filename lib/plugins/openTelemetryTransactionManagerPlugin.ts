@@ -1,4 +1,4 @@
-import type { TransactionObservabilityManager } from '@lokalise/node-core'
+import type { TransactionObservabilityManager } from '@lokalise/observability'
 import type { Link, Span, Tracer } from '@opentelemetry/api'
 import { context, isSpanContextValid, SpanStatusCode, trace } from '@opentelemetry/api'
 import type { FastifyInstance, FastifyPluginCallback } from 'fastify'

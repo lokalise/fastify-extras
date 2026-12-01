@@ -1,4 +1,5 @@
-import { AuthFailedError, type CommonLogger } from '@lokalise/node-core'
+import { AuthFailedError } from '@lokalise/node-core'
+import type { CommonLogger } from '@lokalise/observability'
 import type { FastifyReply, FastifyRequest, HookHandlerDoneFunction } from 'fastify'
 
 const BEARER_PREFIX = 'Bearer '

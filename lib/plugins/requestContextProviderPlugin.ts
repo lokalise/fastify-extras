@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import type { CommonLogger } from '@lokalise/node-core'
+import type { CommonLogger } from '@lokalise/observability'
 import type {
   FastifyInstance,
   FastifyPluginCallback,
@@ -53,7 +53,7 @@ function plugin(fastify: FastifyInstance, _opts: unknown, done: () => void) {
       }
 
       req.reqContext = {
-        logger: (req.log as CommonLogger).child({
+        logger: req.log.child({
           'api-endpoint': req.routeOptions.url,
           'api-method': req.method,
           ...endpointParams,

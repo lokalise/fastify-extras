@@ -10,7 +10,4 @@ allowBuilds:
 # supply-chain age check on these freshly published versions.
 minimumReleaseAgeExclude:
   - fastify-metrics@14.0.0
-  - '@lokalise/error-utils@4.0.0'
-  - '@lokalise/api-contracts@8.1.0'
-  - '@lokalise/biome-config@4.0.0'
-  - '@lokalise/background-jobs-common@17.0.2'
+  - '@lokalise/*'

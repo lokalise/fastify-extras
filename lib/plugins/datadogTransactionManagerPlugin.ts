@@ -1,4 +1,4 @@
-import type { TransactionObservabilityManager } from '@lokalise/node-core'
+import type { TransactionObservabilityManager } from '@lokalise/observability'
 import tracer, { type Span } from 'dd-trace'
 import type { FastifyInstance, FastifyPluginCallback } from 'fastify'
 import fp from 'fastify-plugin'
