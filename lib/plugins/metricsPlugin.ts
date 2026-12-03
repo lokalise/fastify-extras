@@ -1,15 +1,16 @@
+import type http from 'node:http'
+import type { CommonLogger } from '@lokalise/observability'
 import type { FastifyInstance, FastifyPluginCallback } from 'fastify'
 import fastify, { LogController } from 'fastify'
 import fastifyMetrics from 'fastify-metrics'
 import fp from 'fastify-plugin'
-import type { Logger } from 'pino'
 
 const METRICS_PORT = 9080
 
 export type ErrorObjectResolver = (err: unknown, correlationID?: string) => unknown
 
 export interface MetricsPluginOptions {
-  logger: Logger | false
+  logger: CommonLogger | false
   disablePrometheusRequestLogging?: boolean
   bindAddress?: string
   errorObjectResolver: ErrorObjectResolver
@@ -25,7 +26,12 @@ function plugin(app: FastifyInstance, opts: MetricsPluginOptions, done: (err?: E
     routeMetrics: { enabled: true },
   })
   try {
-    const promServer = fastify({
+    const promServer = fastify<
+      http.Server,
+      http.IncomingMessage,
+      http.ServerResponse,
+      CommonLogger
+    >({
       loggerInstance: opts.logger ? opts.logger : undefined,
       logger: opts.logger === false ? false : undefined,
       logController: new LogController({
