@@ -1,5 +1,11 @@
 # @lokalise/fastify-extras
 
+## 37.1.0
+
+### Minor Changes
+
+- fcc35f3: `metricsPlugin` takes a `CommonLogger` from `@lokalise/observability` as its `logger`, so the logger from `resolveLogger` fits. A pino logger still does.
+
 ## 37.0.0
 
 ### Major Changes
