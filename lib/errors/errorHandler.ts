@@ -4,14 +4,10 @@ import {
   InternalError as LokaliseInternalError,
   PublicError as LokalisePublicError,
 } from '@lokalise/errors'
-import {
-  isError,
-  isInternalError,
-  isObject,
-  isPublicNonRecoverableError,
-  isStandardizedError,
-} from '@lokalise/node-core'
 import type { ErrorReporter } from '@lokalise/observability'
+import { isError } from '@lokalise/universal-ts-utils/type/isError'
+import { isObject } from '@lokalise/universal-ts-utils/type/isObject'
+import { isStandardizedError } from '@lokalise/universal-ts-utils/type/isStandardizedError'
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import {
   hasZodFastifySchemaValidationErrors,
@@ -20,6 +16,7 @@ import {
 import pino from 'pino'
 import type { ZodError } from 'zod/v4'
 import type { AnyFastifyInstance } from '../plugins/pluginsCommon.ts'
+import { isNodeCoreInternalError, isNodeCorePublicError } from './nodeCoreErrors.ts'
 
 // biome-ignore lint/suspicious/noExplicitAny: free-form record, value types are up to the caller
 export type FreeformRecord = Record<string, any>
@@ -58,7 +55,7 @@ export function isZodError(value: unknown): value is ZodError {
 }
 
 function resolveLogObject(error: unknown): FreeformRecord {
-  // Checked before node-core's isInternalError, which also matches on `error.name === 'InternalError'` and would
+  // Checked before isNodeCoreInternalError, which also matches on `error.name === 'InternalError'` and would
   // claim a consumer class of that name extending the @lokalise/errors base, dropping the `cause` chain.
   if (LokaliseInternalError.isInstance(error) || LokalisePublicError.isInstance(error)) {
     // `details` is not repeated at the top level: errWithCause already includes it (and `code`) as own
@@ -70,7 +67,7 @@ function resolveLogObject(error: unknown): FreeformRecord {
     }
   }
 
-  if (isInternalError(error)) {
+  if (isNodeCoreInternalError(error)) {
     return {
       msg: error.message,
       code: error.errorCode,
@@ -104,7 +101,7 @@ export function defaultResolveResponseObject(error: FreeformRecord): ErrorRespon
     }
   }
 
-  if (isPublicNonRecoverableError(error)) {
+  if (isNodeCorePublicError(error)) {
     return {
       statusCode: error.httpStatusCode ?? 500,
       payload: {

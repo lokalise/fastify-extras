@@ -1,4 +1,4 @@
-import { isError } from '@lokalise/node-core'
+import { isError } from '@lokalise/universal-ts-utils/type/isError'
 import type { FastifyPluginCallback } from 'fastify'
 import fp from 'fastify-plugin'
 import type { AnyFastifyInstance } from '../pluginsCommon.ts'

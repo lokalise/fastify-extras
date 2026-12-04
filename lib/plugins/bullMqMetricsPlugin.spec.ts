@@ -4,7 +4,7 @@ import type {
   BackgroundJobProcessorDependencies,
   BaseJobPayload,
 } from '@lokalise/background-jobs-common'
-import { waitAndRetry } from '@lokalise/node-core'
+import { waitAndRetry } from '@lokalise/universal-ts-utils/waitAndRetry'
 import type { FastifyInstance } from 'fastify'
 import fastify from 'fastify'
 import { Redis, type RedisOptions } from 'ioredis'

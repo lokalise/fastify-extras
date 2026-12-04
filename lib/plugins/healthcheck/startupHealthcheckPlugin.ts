@@ -1,4 +1,5 @@
-import { type Either, isError } from '@lokalise/node-core'
+import type { Either } from '@lokalise/universal-ts-utils/either'
+import { isError } from '@lokalise/universal-ts-utils/type/isError'
 import type { FastifyPluginCallback } from 'fastify'
 import fp from 'fastify-plugin'
 import { stdSerializers } from 'pino'

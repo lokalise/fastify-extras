@@ -1,6 +1,6 @@
 import type { BackgroundJobProcessorDependencies } from '@lokalise/background-jobs-common'
 import { CommonBullmqFactory } from '@lokalise/background-jobs-common'
-import { globalLogger } from '@lokalise/node-core'
+import { globalLogger } from '@lokalise/observability'
 import type { RedisOptions } from 'ioredis'
 import type { MockInstance } from 'vitest'
 

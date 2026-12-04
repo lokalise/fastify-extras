@@ -1,5 +1,5 @@
 import { buildClient, sendGet } from '@lokalise/backend-http-client'
-import type { Either } from '@lokalise/node-core'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import type { FastifyInstance } from 'fastify'
 import fastify from 'fastify'
 import { afterEach, describe, expect, it } from 'vitest'
