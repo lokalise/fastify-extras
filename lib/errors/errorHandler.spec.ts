@@ -525,17 +525,7 @@ describe('errorHandler', () => {
 
       expect(errorSpy!.mock.calls).toHaveLength(1)
       expect(errorSpy!.mock.calls[0]).toEqual([
-        {
-          msg: 'Provider deepl is unavailable',
-          code: 'PROVIDER_UNAVAILABLE',
-          error: expect.objectContaining({
-            type: 'ProviderUnavailableError',
-            message: 'Provider deepl is unavailable',
-            code: 'PROVIDER_UNAVAILABLE',
-            details: { provider: 'deepl' },
-            stack: expect.stringContaining('Provider deepl is unavailable'),
-          }),
-        },
+        { msg: 'Provider deepl is unavailable', err: reports[0]!.error },
       ])
     })
 
@@ -572,22 +562,7 @@ describe('errorHandler', () => {
 
       expect(errorSpy!.mock.calls).toHaveLength(1)
       expect(errorSpy!.mock.calls[0]).toEqual([
-        {
-          msg: 'Database query failed',
-          code: 'DATABASE_QUERY_ERROR',
-          error: expect.objectContaining({
-            type: 'DatabaseQueryError',
-            message: 'Database query failed',
-            code: 'DATABASE_QUERY_ERROR',
-            details: { query: 'SELECT 1' },
-            stack: expect.stringContaining('Database query failed'),
-            cause: expect.objectContaining({
-              type: 'Error',
-              message: 'connection reset',
-              stack: expect.stringContaining('connection reset'),
-            }),
-          }),
-        },
+        { msg: 'Database query failed', err: reports[0]!.error },
       ])
     })
 
@@ -623,8 +598,7 @@ describe('errorHandler', () => {
       expect(errorSpy!.mock.calls).toHaveLength(1)
       expect(errorSpy!.mock.calls[0]![0]).toMatchObject({
         msg: 'circ',
-        code: 'CIRC',
-        error: expect.objectContaining({ message: 'circ', code: 'CIRC' }),
+        err: expect.objectContaining({ message: 'circ', code: 'CIRC' }),
       })
     })
 
@@ -650,8 +624,7 @@ describe('errorHandler', () => {
       expect(errorSpy!.mock.calls[0]).toEqual([
         {
           msg: 'shadowed',
-          code: 'MY_CODE',
-          error: expect.objectContaining({
+          err: expect.objectContaining({
             name: 'InternalError',
             code: 'MY_CODE',
             details: { a: 1 },
@@ -699,18 +672,8 @@ describe('errorHandler', () => {
 
       expect(errorSpy!.mock.calls).toHaveLength(1)
       expect(errorSpy!.mock.calls[0]).toEqual([
-        {
-          msg: 'LQA produced no review',
-          code: 'LQA_REVIEW_MISSING',
-          error: expect.objectContaining({
-            message: 'LQA produced no review',
-            code: 'LQA_REVIEW_MISSING',
-            details: undefined,
-          }),
-        },
+        { msg: 'LQA produced no review', err: reports[0]!.error },
       ])
-      expect(errorSpy!.mock.calls[0]![0]).not.toHaveProperty('details')
-      expect(errorSpy!.mock.calls[0]![0].error).not.toHaveProperty('cause')
     })
   })
 

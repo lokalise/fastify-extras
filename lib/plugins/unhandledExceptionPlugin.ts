@@ -2,14 +2,13 @@ import { InternalError } from '@lokalise/errors'
 import type { ErrorReporter } from '@lokalise/observability'
 import type { FastifyInstance, FastifyPluginCallback } from 'fastify'
 import fp from 'fastify-plugin'
-import { stdSerializers } from 'pino'
 
 export const commonErrorObjectResolver: ErrorObjectResolver = (
   err: unknown,
   correlationId?: string,
 ): unknown => {
   return {
-    ...stdSerializers.err(err as Error),
+    err,
     'x-request-id': correlationId,
   }
 }
