@@ -5,7 +5,6 @@ import {
   PublicError as LokalisePublicError,
 } from '@lokalise/errors'
 import type { ErrorReporter } from '@lokalise/observability'
-import { isError } from '@lokalise/universal-ts-utils/type/isError'
 import { isObject } from '@lokalise/universal-ts-utils/type/isObject'
 import { isStandardizedError } from '@lokalise/universal-ts-utils/type/isStandardizedError'
 import type { FastifyReply, FastifyRequest } from 'fastify'
@@ -82,7 +81,7 @@ function resolveLogObject(error: unknown): FreeformRecord {
 
   return {
     message: isObject(error) ? error.message : JSON.stringify(error),
-    error: isError(error) ? pino.stdSerializers.err(error) : error,
+    error: Error.isError(error) ? pino.stdSerializers.err(error) : error,
   }
 }
 
@@ -215,7 +214,7 @@ export function createErrorHandler(
 
     if (responseObject.statusCode >= 500) {
       params.errorReporter.report({
-        error: isError(error) ? error : new Error('Unhandled error'),
+        error: Error.isError(error) ? error : new Error('Unhandled error'),
         context: {
           request: {
             url: request.url,
@@ -226,7 +225,7 @@ export function createErrorHandler(
           'x-request-id': request.id,
           // If error is not an instance of Error, include its properties in the context for additional information.
           // Error details are included in the 'error' property above, so duplicating them in the context is unnecessary.
-          ...(!isError(error) ? error : {}),
+          ...(!Error.isError(error) ? error : {}),
         },
       })
 

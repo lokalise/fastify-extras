@@ -1,5 +1,4 @@
 import type { Either } from '@lokalise/universal-ts-utils/either'
-import { isError } from '@lokalise/universal-ts-utils/type/isError'
 import type { FastifyPluginCallback } from 'fastify'
 import fp from 'fastify-plugin'
 import { stdSerializers } from 'pino'
@@ -13,7 +12,7 @@ async function executeHealthCheck(
   try {
     return await checker(app)
   } catch (err) {
-    return { error: isError(err) ? err : new Error(String(err)) }
+    return { error: Error.isError(err) ? err : new Error(String(err)) }
   }
 }
 

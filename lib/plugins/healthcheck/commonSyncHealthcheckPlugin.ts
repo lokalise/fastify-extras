@@ -1,4 +1,3 @@
-import { isError } from '@lokalise/universal-ts-utils/type/isError'
 import type { FastifyPluginCallback } from 'fastify'
 import fp from 'fastify-plugin'
 import type { AnyFastifyInstance } from '../pluginsCommon.ts'
@@ -100,7 +99,7 @@ function addRoute(
           try {
             healthcheckError = healthcheck.checker(app)
           } catch (err) {
-            healthcheckError = isError(err) ? err : new Error(String(err))
+            healthcheckError = Error.isError(err) ? err : new Error(String(err))
           }
           if (healthcheckError) {
             app.log.error(healthcheckError, `${healthcheck.name} healthcheck has failed`)

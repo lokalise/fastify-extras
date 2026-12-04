@@ -1,6 +1,5 @@
 import { InternalError } from '@lokalise/errors'
 import type { ErrorReporter } from '@lokalise/observability'
-import { isError } from '@lokalise/universal-ts-utils/type/isError'
 import type { FastifyInstance, FastifyPluginCallback } from 'fastify'
 import fp from 'fastify-plugin'
 import { stdSerializers } from 'pino'
@@ -41,7 +40,7 @@ function handler(app: FastifyInstance, opts: UnhandledExceptionPluginOptions, er
 function plugin(app: FastifyInstance, opts: UnhandledExceptionPluginOptions, done: () => void) {
   // Handle unhandled exceptions
   process.on('unhandledRejection', (err) => {
-    const error = isError(err)
+    const error = Error.isError(err)
       ? err
       : InternalError.create({
           code: 'UNHANDLED_REJECTION',

@@ -5,6 +5,12 @@ export {
   type ErrorResponseObject,
   isZodError,
 } from './errors/errorHandler.ts'
+export {
+  AuthFailedError,
+  authFailedErrorDefinition,
+  EmptyTokenError,
+  emptyTokenErrorDefinition,
+} from './errors/publicErrors.ts'
 export { decodeJwtToken, generateJwtToken } from './jwt-utils/tokenUtils.ts'
 export { Amplitude } from './plugins/amplitude/Amplitude.ts'
 export {
