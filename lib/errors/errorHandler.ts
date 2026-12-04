@@ -4,22 +4,17 @@ import {
   InternalError as LokaliseInternalError,
   PublicError as LokalisePublicError,
 } from '@lokalise/errors'
-import {
-  isError,
-  isInternalError,
-  isObject,
-  isPublicNonRecoverableError,
-  isStandardizedError,
-} from '@lokalise/node-core'
 import type { ErrorReporter } from '@lokalise/observability'
+import { isObject } from '@lokalise/universal-ts-utils/type/isObject'
+import { isStandardizedError } from '@lokalise/universal-ts-utils/type/isStandardizedError'
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import {
   hasZodFastifySchemaValidationErrors,
   isResponseSerializationError,
 } from 'fastify-type-provider-zod'
-import pino from 'pino'
 import type { ZodError } from 'zod/v4'
 import type { AnyFastifyInstance } from '../plugins/pluginsCommon.ts'
+import { isNodeCorePublicError } from './nodeCoreErrors.ts'
 
 // biome-ignore lint/suspicious/noExplicitAny: free-form record, value types are up to the caller
 export type FreeformRecord = Record<string, any>
@@ -58,34 +53,9 @@ export function isZodError(value: unknown): value is ZodError {
 }
 
 function resolveLogObject(error: unknown): FreeformRecord {
-  // Checked before node-core's isInternalError, which also matches on `error.name === 'InternalError'` and would
-  // claim a consumer class of that name extending the @lokalise/errors base, dropping the `cause` chain.
-  if (LokaliseInternalError.isInstance(error) || LokalisePublicError.isInstance(error)) {
-    // `details` is not repeated at the top level: errWithCause already includes it (and `code`) as own
-    // enumerable properties, and pino's serializer copes with circular or BigInt details where JSON.stringify throws.
-    return {
-      msg: error.message,
-      code: error.code,
-      error: pino.stdSerializers.errWithCause(error),
-    }
-  }
-
-  if (isInternalError(error)) {
-    return {
-      msg: error.message,
-      code: error.errorCode,
-      details: error.details ? JSON.stringify(error.details) : undefined,
-      error: pino.stdSerializers.err({
-        name: error.name,
-        message: error.message,
-        stack: error.stack,
-      }),
-    }
-  }
-
   return {
-    message: isObject(error) ? error.message : JSON.stringify(error),
-    error: isError(error) ? pino.stdSerializers.err(error) : error,
+    msg: isObject(error) ? error.message : JSON.stringify(error),
+    err: error,
   }
 }
 
@@ -104,7 +74,7 @@ export function defaultResolveResponseObject(error: FreeformRecord): ErrorRespon
     }
   }
 
-  if (isPublicNonRecoverableError(error)) {
+  if (isNodeCorePublicError(error)) {
     return {
       statusCode: error.httpStatusCode ?? 500,
       payload: {
@@ -218,7 +188,7 @@ export function createErrorHandler(
 
     if (responseObject.statusCode >= 500) {
       params.errorReporter.report({
-        error: isError(error) ? error : new Error('Unhandled error'),
+        error: Error.isError(error) ? error : new Error('Unhandled error'),
         context: {
           request: {
             url: request.url,
@@ -229,7 +199,7 @@ export function createErrorHandler(
           'x-request-id': request.id,
           // If error is not an instance of Error, include its properties in the context for additional information.
           // Error details are included in the 'error' property above, so duplicating them in the context is unnecessary.
-          ...(!isError(error) ? error : {}),
+          ...(!Error.isError(error) ? error : {}),
         },
       })
 

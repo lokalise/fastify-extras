@@ -1,4 +1,4 @@
-import type { FreeformRecord } from '@lokalise/node-core'
+import type { FreeformRecord } from '@lokalise/universal-ts-utils/type/FreeformRecord'
 import fastify, { type FastifyInstance } from 'fastify'
 import {
   createJsonSchemaTransform,

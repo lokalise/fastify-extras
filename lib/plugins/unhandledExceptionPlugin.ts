@@ -1,15 +1,14 @@
-import { InternalError, isError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
 import type { ErrorReporter } from '@lokalise/observability'
 import type { FastifyInstance, FastifyPluginCallback } from 'fastify'
 import fp from 'fastify-plugin'
-import { stdSerializers } from 'pino'
 
 export const commonErrorObjectResolver: ErrorObjectResolver = (
   err: unknown,
   correlationId?: string,
 ): unknown => {
   return {
-    ...stdSerializers.err(err as Error),
+    err,
     'x-request-id': correlationId,
   }
 }
@@ -40,10 +39,10 @@ function handler(app: FastifyInstance, opts: UnhandledExceptionPluginOptions, er
 function plugin(app: FastifyInstance, opts: UnhandledExceptionPluginOptions, done: () => void) {
   // Handle unhandled exceptions
   process.on('unhandledRejection', (err) => {
-    const error = isError(err)
+    const error = Error.isError(err)
       ? err
-      : new InternalError({
-          errorCode: 'UNHANDLED_REJECTION',
+      : InternalError.create({
+          code: 'UNHANDLED_REJECTION',
           message: 'Unhandled rejection',
           details: {
             errorObject: JSON.stringify(err),

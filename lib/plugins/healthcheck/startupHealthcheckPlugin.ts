@@ -1,7 +1,6 @@
-import { type Either, isError } from '@lokalise/node-core'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import type { FastifyPluginCallback } from 'fastify'
 import fp from 'fastify-plugin'
-import { stdSerializers } from 'pino'
 import { type HealthCheck, resolveHealthcheckResults } from './commonHealthcheckPlugin.ts'
 import type { HealthChecker } from './healthcheckCommons.ts'
 
@@ -12,7 +11,7 @@ async function executeHealthCheck(
   try {
     return await checker(app)
   } catch (err) {
-    return { error: isError(err) ? err : new Error(String(err)) }
+    return { error: Error.isError(err) ? err : new Error(String(err)) }
   }
 }
 
@@ -33,12 +32,7 @@ const plugin: FastifyPluginCallback<StartupHealthcheckPluginOptions> = (app, opt
         opts.healthChecks.map(async (healthcheck) => {
           const result = await executeHealthCheck(healthcheck.checker, app)
           if (result.error) {
-            app.log.error(
-              {
-                error: stdSerializers.err(result.error),
-              },
-              `${healthcheck.name} healthcheck has failed`,
-            )
+            app.log.error({ err: result.error }, `${healthcheck.name} healthcheck has failed`)
           }
           if (result.error) {
             failedHealthchecks.push(healthcheck.name)
