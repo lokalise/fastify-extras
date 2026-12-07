@@ -68,7 +68,7 @@ importers:
         version: 12.2.0(@lokalise/api-contracts@8.1.0(zod@4.6.7))(@lokalise/node-core@14.12.0(zod@4.6.7))(zod@4.6.7)
       '@lokalise/background-jobs-common':
         specifier: ^18.0.0
-        version: 18.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(bullmq@6.7.10(ioredis@6.0.0))(dd-trace@6.25.0)(ioredis@6.0.0)(pino@10.4.0)(toad-scheduler@4.1.0)(zod@4.6.7)
+        version: 18.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(bullmq@6.7.10(ioredis@6.0.0))(dd-trace@6.27.0)(ioredis@6.0.0)(pino@10.4.0)(toad-scheduler@4.1.0)(zod@4.6.7)
       '@lokalise/biome-config':
         specifier: ^4.0.0
         version: 4.0.0
@@ -83,7 +83,7 @@ importers:
         version: 14.12.0(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.0.0
-        version: 1.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.25.0)(pino@10.4.0)
+        version: 1.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.27.0)(pino@10.4.0)
       '@lokalise/tsconfig':
         specifier: ^3.0.0
         version: 3.1.0
@@ -107,7 +107,7 @@ importers:
         version: 6.7.10(ioredis@6.0.0)
       dd-trace:
         specifier: ^6.0.0
-        version: 6.25.0
+        version: 6.27.0
       fastify:
         specifier: ^5.10.0
         version: 5.12.8
@@ -335,8 +335,8 @@ packages:
     resolution: {integrity: sha512-6JQVv7LGBYG6uiY2wtno5paqP/G1UFXK1tA4LZEt2Bc9AzbCMtO2yrs1VfYDzMyVaFSj0+6QLdR8Hu5DQUODmw==}
     engines: {node: '>=18'}
 
-  '@datadog/native-appsec@11.0.3':
-    resolution: {integrity: sha512-IlB4IuL42rWVHmigMrWhtYW38Q7rQd5iH2Yf7HRkL51mP2ODiD52rwdrbTsJl9nt2msMR8/fsoySIs4d02xzEA==}
+  '@datadog/native-appsec@12.0.0':
+    resolution: {integrity: sha512-VEu5sMZhJCBBEZ+DRJhQJLy5+iUX406/MjoskQ7eo1odAD0PR4b/CiHlWUyi+zoQwRJe4+2oy/7+Cobf9iM65Q==}
     engines: {node: '>=18'}
 
   '@datadog/native-iast-taint-tracking@4.2.1':
@@ -900,9 +900,6 @@ packages:
     resolution: {integrity: sha512-qGzCltMN05ohRRQAXB8TPWt+0Coz9Va266gr9nYN1qc/f/EIaup3VRg7b59mtRaeKTRcxreF20l/udCM/gOqNg==}
     engines: {node: '>=8'}
 
-  '@tybys/wasm-util@0.10.4':
-    resolution: {integrity: sha512-W3c4gRigFS0T/Ma4qIYF3GDAc5AQdHb1yL5znJT1Zv1YaD9Kitx656wBjvr19qbiosmZT8lWDM5BEMynUqX65A==}
-
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
 
@@ -1087,8 +1084,8 @@ packages:
     resolution: {integrity: sha512-TyyeGcjx0YeThAI9fTFtgsvj5qd4R+aGfVmXiUhevbgzWFDr7IK4tv4YjE6jaGzLHQTchk4h7DHdr5q4WGgaZw==}
     engines: {node: '>=12.17'}
 
-  dd-trace@6.25.0:
-    resolution: {integrity: sha512-Vu2h/S7OiU5BlS/grr4DRJLM8DOZYPEQE5qbYujo+KQXNE1GFW39uCRC5Zq6W4McscMzHd9C/Ur6eBZydwm82A==}
+  dd-trace@6.27.0:
+    resolution: {integrity: sha512-HK7nVL+0QPQUWaeUzzCvYY3YgAP8kXKIpz44KN5KapzSlJzhhofE+7P5pd970y0rd2nEIJKdDPGIKDb3qJRiRg==}
     engines: {node: '>=22'}
 
   debug@4.4.3:
@@ -1128,8 +1125,8 @@ packages:
   es-module-lexer@2.3.1:
     resolution: {integrity: sha512-shc1dbU90Yl/xq1QrC7QRtfcwURZuVRfPhZbDoldJ1cn1gzDvBaBWlv0eFolj5+0znnPJz5TXLxsN77X/12KTA==}
 
-  es-module-lexer@3.0.4:
-    resolution: {integrity: sha512-BldNY5mwkVu+cQ5Ymn3e6hB9Sx8XHx4ZevWbiUyZbfKxJxYO27Hf0wfzkxIaD5CAJMaGl3YspKELj0ff/7nCMA==}
+  es-module-lexer@3.0.5:
+    resolution: {integrity: sha512-RNq2lKJw53c7z9QRHeiKeA6Ez0oikOqiBGdmxQhKDxEiOX1g5QJR4IoFVwicn8uCZcRWNrXC3NZaJihgK7aEbg==}
 
   estree-walker@3.0.3:
     resolution: {integrity: sha512-7RUKfXgSMMkzt6ZuXmqapOurLGPPfgj6l9uRZ7lRGolvk0y2yocc35LdcxKC5PQZdn2DMqioAQ2NoWcrTKmm6g==}
@@ -1569,8 +1566,8 @@ packages:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  pprof-format@2.4.0:
-    resolution: {integrity: sha512-7SDtSvsD996RFtlODgEmCR+GAfC3Dx6zlnef7duB1QNAkOStz+VAV60Ie/OQrkEijmBmcOZlKK0KQ/Oupd1frw==}
+  pprof-format@2.4.1:
+    resolution: {integrity: sha512-p3ngTT9NuBp1kzky3rNXUKWrgsh2EfAwyDjbjbx/49pdQhfh2aEcPgfWxLYXPwvXRzhPUcgW0Uecn9ixJIm4xQ==}
 
   process-warning@5.1.1:
     resolution: {integrity: sha512-oCkNVj4OKnKEcocVBcDfiIugN1/cE6rgfT3nCtzeqZPA8+rIxMaQ0xXzIkGP8Gj2qUaP1UR7uhJ1VD8lUCpzCg==}
@@ -2146,7 +2143,7 @@ snapshots:
       '@datadog/libdatadog-wasm': 0.21.0
     optional: true
 
-  '@datadog/native-appsec@11.0.3':
+  '@datadog/native-appsec@12.0.0':
     dependencies:
       node-gyp-build: 3.9.0
     optional: true
@@ -2165,7 +2162,7 @@ snapshots:
   '@datadog/pprof@5.20.1':
     dependencies:
       node-gyp-build: 4.8.4
-      pprof-format: 2.4.0
+      pprof-format: 2.4.1
       source-map: 0.8.0
     optional: true
 
@@ -2285,11 +2282,11 @@ snapshots:
       undici: 8.11.2
       zod: 4.6.7
 
-  '@lokalise/background-jobs-common@18.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(bullmq@6.7.10(ioredis@6.0.0))(dd-trace@6.25.0)(ioredis@6.0.0)(pino@10.4.0)(toad-scheduler@4.1.0)(zod@4.6.7)':
+  '@lokalise/background-jobs-common@18.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(bullmq@6.7.10(ioredis@6.0.0))(dd-trace@6.27.0)(ioredis@6.0.0)(pino@10.4.0)(toad-scheduler@4.1.0)(zod@4.6.7)':
     dependencies:
       '@lokalise/id-utils': 3.0.1
       '@lokalise/node-core': 14.12.0(zod@4.6.7)
-      '@lokalise/observability': 1.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.25.0)(pino@10.4.0)
+      '@lokalise/observability': 1.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.27.0)(pino@10.4.0)
       '@lokalise/universal-ts-utils': 4.12.0
       bullmq: 6.7.10(ioredis@6.0.0)
       ioredis: 6.0.0
@@ -2342,7 +2339,7 @@ snapshots:
       tslib: 2.8.1
       zod: 4.6.7
 
-  '@lokalise/observability@1.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.25.0)(pino@10.4.0)':
+  '@lokalise/observability@1.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.27.0)(pino@10.4.0)':
     dependencies:
       pino: 10.4.0
       pino-pretty: 13.2.0
@@ -2351,7 +2348,7 @@ snapshots:
     optionalDependencies:
       '@bugsnag/node': 9.1.0
       '@opentelemetry/api': 1.9.1
-      dd-trace: 6.25.0
+      dd-trace: 6.27.0
 
   '@lokalise/tsconfig@3.1.0': {}
 
@@ -2403,7 +2400,7 @@ snapshots:
     dependencies:
       '@emnapi/core': 1.10.0
       '@emnapi/runtime': 1.10.0
-      '@tybys/wasm-util': 0.10.4
+      '@tybys/wasm-util': 0.10.5
     optional: true
 
   '@opentelemetry/api-logs@0.223.0':
@@ -2640,11 +2637,6 @@ snapshots:
 
   '@supercharge/promise-pool@3.3.0': {}
 
-  '@tybys/wasm-util@0.10.4':
-    dependencies:
-      tslib: 2.9.1
-    optional: true
-
   '@tybys/wasm-util@0.10.5':
     dependencies:
       tslib: 2.9.1
@@ -2822,7 +2814,7 @@ snapshots:
 
   dc-polyfill@0.1.11: {}
 
-  dd-trace@6.25.0:
+  dd-trace@6.27.0:
     dependencies:
       dc-polyfill: 0.1.11
       import-in-the-middle: 3.5.3
@@ -2830,7 +2822,7 @@ snapshots:
     optionalDependencies:
       '@datadog/libdatadog': 0.21.0
       '@datadog/libdatadog-extras': 0.21.0
-      '@datadog/native-appsec': 11.0.3
+      '@datadog/native-appsec': 12.0.0
       '@datadog/native-iast-taint-tracking': 4.2.1
       '@datadog/native-metrics': 4.0.0
       '@datadog/pprof': 5.20.1
@@ -2867,7 +2859,7 @@ snapshots:
 
   es-module-lexer@2.3.1: {}
 
-  es-module-lexer@3.0.4: {}
+  es-module-lexer@3.0.5: {}
 
   estree-walker@3.0.3:
     dependencies:
@@ -3002,7 +2994,7 @@ snapshots:
   import-in-the-middle@3.5.3:
     dependencies:
       cjs-module-lexer: 2.3.0
-      es-module-lexer: 3.0.4
+      es-module-lexer: 3.0.5
       module-details-from-path: 1.0.4
 
   import-meta-resolve@4.2.0: {}
@@ -3317,7 +3309,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  pprof-format@2.4.0:
+  pprof-format@2.4.1:
     optional: true
 
   process-warning@5.1.1: {}
