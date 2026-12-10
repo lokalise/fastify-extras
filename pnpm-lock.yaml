@@ -462,11 +462,6 @@ packages:
   '@lokalise/id-utils@3.0.1':
     resolution: {integrity: sha512-XgqjroAQi1RAEi2bRvC/7Fc/jM9UpFL1i+Wi1dJLJ0RwwJU/5lNtqv6XnkcHEWIwMTwbGulqvp0yHaZ8biEsaA==}
 
-  '@lokalise/node-core@14.12.0':
-    resolution: {integrity: sha512-4lEfc4m1OtzzEJ3FIEEGiWk4ZTMk6nEMkxD3eAONP1IiU/djHlr0PQiQBIzW9+1dExu2MTotbqS3DN7ZsMStYQ==}
-    peerDependencies:
-      zod: '>=3.25.76 <5.0.0'
-
   '@lokalise/observability@1.1.0':
     resolution: {integrity: sha512-cAOOmyBRIeHRw9a23AkqNNqUSjWW04ih4K9s/rJX4WL0S5heKVmi72G2SACAtnkYO2SHD7E5QcfTVsE3SnvEug==}
     engines: {node: '>=24.13.1'}
@@ -2334,14 +2329,6 @@ snapshots:
       ulid-uuid-converter: 1.0.4
       ulidx: 2.4.1
       uuidv7: 1.2.1
-
-  '@lokalise/node-core@14.12.0(zod@4.6.7)':
-    dependencies:
-      dot-prop: 6.0.1
-      pino: 10.4.0
-      pino-pretty: 13.2.0
-      tslib: 2.9.1
-      zod: 4.6.7
 
   '@lokalise/observability@1.1.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.27.0)(pino@10.4.0)':
     dependencies:
