@@ -6,7 +6,6 @@ import {
   InternalError as LokaliseInternalError,
   PublicError,
 } from '@lokalise/errors'
-import { InternalError, PublicNonRecoverableError } from '@lokalise/node-core'
 import type { ErrorReport } from '@lokalise/observability'
 import { type FastifyInstance, fastify, type RouteHandlerMethod } from 'fastify'
 import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod'
@@ -89,6 +88,45 @@ class DatabaseQueryError extends LokaliseInternalError.from('DATABASE_QUERY_ERRO
 }> {
   constructor(query: string, cause?: unknown) {
     super({ message: 'Database query failed', details: { query }, cause })
+  }
+}
+
+type NodeCoreErrorParams = {
+  message: string
+  errorCode: string
+  details?: FreeformRecord
+  cause?: unknown
+}
+
+class PublicNonRecoverableError extends Error {
+  readonly errorCode: string
+  readonly details?: FreeformRecord
+  readonly httpStatusCode: number
+
+  constructor(params: NodeCoreErrorParams & { httpStatusCode?: number }) {
+    super(params.message, { cause: params.cause })
+    this.name = 'PublicNonRecoverableError'
+    this.errorCode = params.errorCode
+    this.details = params.details
+    this.httpStatusCode = params.httpStatusCode ?? 500
+  }
+}
+
+Object.defineProperty(
+  PublicNonRecoverableError.prototype,
+  Symbol.for('PUBLIC_NON_RECOVERABLE_ERROR_KEY'),
+  { value: true },
+)
+
+class InternalError extends Error {
+  readonly errorCode: string
+  readonly details?: FreeformRecord
+
+  constructor(params: NodeCoreErrorParams) {
+    super(params.message, { cause: params.cause })
+    this.name = 'InternalError'
+    this.errorCode = params.errorCode
+    this.details = params.details
   }
 }
 
