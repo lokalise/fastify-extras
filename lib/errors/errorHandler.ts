@@ -37,7 +37,9 @@ const invalidTokenErrors = new Set([
 
 const knownAuthErrors = new Set([
   'FST_JWT_NO_AUTHORIZATION_IN_HEADER',
+  'FST_JWT_BAD_REQUEST',
   'FST_JWT_AUTHORIZATION_TOKEN_EXPIRED',
+  'FAST_JWT_MISSING_SIGNATURE',
   ...invalidTokenErrors,
 ])
 
