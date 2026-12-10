@@ -13,7 +13,6 @@
   },
   "keywords": [
     "fastify",
-    "bugsnag",
     "request-context",
     "request-id",
     "split-io"
@@ -48,7 +47,6 @@
   "dependencies": {
     "@amplitude/analytics-node": "^1.5.7",
     "@fastify/error": "^4.2.0",
-    "@lokalise/error-utils": "^4.0.0",
     "@lokalise/universal-ts-utils": "^4.12.0",
     "@prometheus-io/client": "^0.16.1",
     "@scalar/fastify-api-reference": "^1.66.1",

@@ -10,7 +10,6 @@ Reusable plugins for Fastify.
   - [Common Healthcheck Plugin](#common-healthcheck-plugin)
   - [Common Sync Healthcheck Plugin](#common-sync-healthcheck-plugin)
   - [Split IO Plugin](#split-io-plugin)
-  - [BugSnag Plugin](#bugsnag-plugin)
   - [Metrics Plugin](#metrics-plugin)
   - [Bull MQ Metrics Plugin](#bullmq-metrics-plugin)
   - [OpenTelemetry Transaction Manager Plugin](#opentelemetry-transaction-manager-plugin)
@@ -28,7 +27,6 @@ The following needs to be taken into consideration when adding new runtime depen
 
 ### Dependencies
 
-- `@lokalise/error-utils`;
 - `@scalar/fastify-api-reference`;
 - `@splitsoftware/splitio`;
 - `fastify-metrics`;
@@ -257,20 +255,6 @@ The plugin decorates your Fastify instance with a `SplitIOFeatureManager`, which
 - `shutdown()`, gracefully shuts down the client.
 
 More info about Split IO can be checked [here](https://help.split.io/hc/en-us/articles/360020564931-Node-js-SDK).
-
-### BugSnag Plugin
-
-> [!WARNING]
-> `bugsnagPlugin`, `BugsnagConfig` and the re-exported `reportErrorToBugsnag`, `bugsnagErrorReporter`, `addFeatureFlag` and `ErrorReport` are deprecated in favour of `BugsnagErrorReporter` from [`@lokalise/observability/bugsnag`](https://www.npmjs.com/package/@lokalise/observability) and will be removed in a future major version. `BugsnagErrorReporter` starts a client of its own, so remove this plugin when you switch, or uncaught errors are reported twice. To add feature flags, pass an `onError` callback that calls `event.addFeatureFlag` in its config.
-
-Plugin to report errors to BugSnag.
-
-Add the plugin to your Fastify instance by registering it with the following options:
-
-- `isEnabled`;
-- `bugsnag`, a set of customizable [xonfiguration options](https://docs.bugsnag.com/platforms/javascript/configuration-options/).
-
-Once the plugin has been added to your Fastify instance and loaded, errors will be reported to BugSnag.
 
 ### Metrics Plugin
 
