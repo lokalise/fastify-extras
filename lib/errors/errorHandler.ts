@@ -19,10 +19,27 @@ import { isNodeCorePublicError } from './nodeCoreErrors.ts'
 // biome-ignore lint/suspicious/noExplicitAny: free-form record, value types are up to the caller
 export type FreeformRecord = Record<string, any>
 
+/**
+ * Codes for a token the caller sent that cannot be accepted. The `FAST_JWT_*` ones are the fast-jwt errors
+ * that `@fastify/jwt` passes on as they are, as plain errors without a status code. The other fast-jwt codes
+ * (invalid option, missing or unfetchable key, sign or verify failure) describe the JWT setup of the app
+ * and are not listed, so they stay a 500.
+ */
+const invalidTokenErrors = new Set([
+  'FST_JWT_AUTHORIZATION_TOKEN_INVALID',
+  'FAST_JWT_INVALID_TYPE',
+  'FAST_JWT_INVALID_ALGORITHM',
+  'FAST_JWT_INVALID_CLAIM_TYPE',
+  'FAST_JWT_INVALID_PAYLOAD',
+  'FAST_JWT_MALFORMED',
+  'FAST_JWT_INACTIVE',
+  'FAST_JWT_INVALID_CRIT_HEADER',
+])
+
 const knownAuthErrors = new Set([
   'FST_JWT_NO_AUTHORIZATION_IN_HEADER',
   'FST_JWT_AUTHORIZATION_TOKEN_EXPIRED',
-  'FST_JWT_AUTHORIZATION_TOKEN_INVALID',
+  ...invalidTokenErrors,
 ])
 
 export type ErrorResponseObject = {
@@ -118,10 +135,9 @@ export function defaultResolveResponseObject(error: FreeformRecord): ErrorRespon
 
   if (isStandardizedError(error)) {
     if (knownAuthErrors.has(error.code)) {
-      const message =
-        error.code === 'FST_JWT_AUTHORIZATION_TOKEN_INVALID'
-          ? 'Authorization token is invalid'
-          : error.message
+      const message = invalidTokenErrors.has(error.code)
+        ? 'Authorization token is invalid'
+        : error.message
 
       return {
         statusCode: 401,

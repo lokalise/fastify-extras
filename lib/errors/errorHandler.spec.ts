@@ -1,4 +1,6 @@
+import { generateKeyPairSync } from 'node:crypto'
 import createError from '@fastify/error'
+import fastifyJWT from '@fastify/jwt'
 import fastifySSE from '@fastify/sse'
 import {
   definePublicError,
@@ -424,6 +426,89 @@ describe('errorHandler', () => {
       errorCode: 'AUTH_FAILED',
     })
   })
+
+  it('responds with 401 and does not report a token signed with an algorithm the app does not accept', async () => {
+    const reports: ErrorReport[] = []
+    const { publicKey, privateKey } = generateKeyPairSync('rsa', {
+      modulusLength: 2048,
+      publicKeyEncoding: { type: 'spki', format: 'pem' },
+      privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+    })
+    app = await initApp(
+      async (req) => {
+        await req.jwtVerify()
+      },
+      { errorReporter: { report: (report) => reports.push(report) } },
+      false,
+    )
+    void app.register(fastifyJWT, { secret: { private: privateKey, public: publicKey } })
+    await app.ready()
+
+    const response = await app
+      .inject()
+      .get('/')
+      .headers({
+        // HS256 token, while an app configured with an RSA key accepts RS256 only
+        authorization:
+          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c',
+      })
+      .end()
+
+    expect(response.statusCode).toBe(401)
+    expect(response.json()).toEqual({
+      message: 'Authorization token is invalid',
+      code: 'AUTH_FAILED',
+      errorCode: 'AUTH_FAILED',
+    })
+    expect(reports).toHaveLength(0)
+  })
+
+  it.each([
+    'FAST_JWT_INVALID_TYPE',
+    'FAST_JWT_INVALID_ALGORITHM',
+    'FAST_JWT_INVALID_CLAIM_TYPE',
+    'FAST_JWT_INVALID_PAYLOAD',
+    'FAST_JWT_MALFORMED',
+    'FAST_JWT_INACTIVE',
+    'FAST_JWT_INVALID_CRIT_HEADER',
+  ])('responds with 401 for a fast-jwt error about the token of the caller (%s)', async (code) => {
+    app = await initApp(() => {
+      throw Object.assign(new Error('The token is not acceptable'), { code })
+    })
+
+    const response = await app.inject().get('/').end()
+
+    expect(response.statusCode).toBe(401)
+    expect(response.json()).toEqual({
+      message: 'Authorization token is invalid',
+      code: 'AUTH_FAILED',
+      errorCode: 'AUTH_FAILED',
+    })
+  })
+
+  it.each([
+    'FAST_JWT_INVALID_OPTION',
+    'FAST_JWT_MISSING_KEY',
+    'FAST_JWT_KEY_FETCHING_ERROR',
+    'FAST_JWT_SIGN_ERROR',
+    'FAST_JWT_VERIFY_ERROR',
+  ])(
+    'responds with 500 and reports a fast-jwt error about the JWT setup of the app (%s)',
+    async (code) => {
+      const reports: ErrorReport[] = []
+      app = await initApp(
+        () => {
+          throw Object.assign(new Error('The key option is missing'), { code })
+        },
+        { errorReporter: { report: (report) => reports.push(report) } },
+      )
+
+      const response = await app.inject().get('/').end()
+
+      expect(response.statusCode).toBe(500)
+      expect(reports).toHaveLength(1)
+    },
+  )
 
   it('returns 500 for InternalError', async () => {
     app = await initApp(() => {
