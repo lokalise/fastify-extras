@@ -1010,9 +1010,7 @@ the package's `isInstance()` guards so the check works across realms and duplica
   as `{ msg, code, error }`, with `error` serialized via `pino.stdSerializers.errWithCause` so `details` and the
   `cause` chain are preserved.
 
-`@lokalise/node-core` errors (`PublicNonRecoverableError`, `InternalError`) remain supported with unchanged behaviour,
-so both error families can coexist during a migration. A custom `resolveResponseObject` / `resolveLogObject` still
-takes precedence over the built-in mapping for both.
+A custom `resolveResponseObject` / `resolveLogObject` takes precedence over the built-in mapping.
 
 **Server-Sent Events support:**
 

@@ -14,7 +14,6 @@ import {
 } from 'fastify-type-provider-zod'
 import type { ZodError } from 'zod/v4'
 import type { AnyFastifyInstance } from '../plugins/pluginsCommon.ts'
-import { isNodeCorePublicError } from './nodeCoreErrors.ts'
 
 // biome-ignore lint/suspicious/noExplicitAny: free-form record, value types are up to the caller
 export type FreeformRecord = Record<string, any>
@@ -71,18 +70,6 @@ export function defaultResolveResponseObject(error: FreeformRecord): ErrorRespon
     return {
       statusCode: error.httpStatusCode,
       payload: error.toPayload(),
-    }
-  }
-
-  if (isNodeCorePublicError(error)) {
-    return {
-      statusCode: error.httpStatusCode ?? 500,
-      payload: {
-        message: error.message,
-        code: error.errorCode,
-        errorCode: error.errorCode,
-        details: error.details,
-      },
     }
   }
 
