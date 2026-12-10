@@ -17,9 +17,6 @@ importers:
       '@fastify/jwt':
         specifier: '>=9.1.0'
         version: 10.2.1
-      '@lokalise/error-utils':
-        specifier: ^4.0.0
-        version: 4.1.0(@lokalise/node-core@14.12.0(zod@4.6.7))
       '@lokalise/universal-ts-utils':
         specifier: ^4.12.0
         version: 4.12.0
@@ -61,14 +58,14 @@ importers:
         specifier: ^9.8.1
         version: 9.9.5
       '@lokalise/api-contracts':
-        specifier: ^8.1.0
-        version: 8.1.0(zod@4.6.7)
+        specifier: ^9.0.2
+        version: 9.0.2(zod@4.6.7)
       '@lokalise/backend-http-client':
-        specifier: 12.2.0
-        version: 12.2.0(@lokalise/api-contracts@8.1.0(zod@4.6.7))(@lokalise/node-core@14.12.0(zod@4.6.7))(zod@4.6.7)
+        specifier: 14.0.0
+        version: 14.0.0(@lokalise/api-contracts@9.0.2(zod@4.6.7))(zod@4.6.7)
       '@lokalise/background-jobs-common':
-        specifier: ^18.0.0
-        version: 18.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(bullmq@6.7.10(ioredis@6.0.0))(dd-trace@6.27.0)(ioredis@6.0.0)(pino@10.4.0)(toad-scheduler@4.1.0)(zod@4.6.7)
+        specifier: ^19.0.0
+        version: 19.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(bullmq@6.7.10(ioredis@6.0.0))(dd-trace@6.27.0)(ioredis@6.0.0)(pino@10.4.0)(toad-scheduler@4.1.0)(zod@4.6.7)
       '@lokalise/biome-config':
         specifier: ^4.0.0
         version: 4.0.0
@@ -76,11 +73,8 @@ importers:
         specifier: ^2.0.0
         version: 2.2.0(zod@4.6.7)
       '@lokalise/fastify-api-contracts':
-        specifier: ^7.0.1
-        version: 7.0.1(@fastify/sse@0.6.2(fastify@5.12.8))(@lokalise/api-contracts@8.1.0(zod@4.6.7))(@lokalise/node-core@14.12.0(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.9.5)(fastify@5.12.8)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.8)(zod@4.6.7)
-      '@lokalise/node-core':
-        specifier: ^14.4.2
-        version: 14.12.0(zod@4.6.7)
+        specifier: ^9.0.0
+        version: 9.0.0(@fastify/sse@0.6.2(fastify@5.12.8))(@lokalise/api-contracts@9.0.2(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.9.5)(fastify@5.12.8)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.8)(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.0.0
         version: 1.1.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.27.0)(pino@10.4.0)
@@ -424,20 +418,20 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lokalise/api-contracts@8.1.0':
-    resolution: {integrity: sha512-oBWNi/N9XP6wmP8E/SmxUfarRHm3vX55+CL88lJTeIBGR/pZwMdEAAv2jewckHIGU2drf2H7lDhDL5qlPiNBXw==}
+  '@lokalise/api-contracts@9.0.2':
+    resolution: {integrity: sha512-5WKVLgVoiZnv2L5SKpdExMH5IBdNJvWsz7ptsa3/NxweTgqEjzXoS198G7MespovFtCv4FLx9huKcr08SF05dQ==}
     peerDependencies:
       zod: '>=3.25.56'
 
-  '@lokalise/backend-http-client@12.2.0':
-    resolution: {integrity: sha512-B0lSVLFm4iOkqGE8WIWYWyoPqGfBEO3uM4+PS8UKOS32y2SdYi8xfG/CcR0TGVUw5yA4I3/AchdFi7iP2L22ZA==}
+  '@lokalise/backend-http-client@14.0.0':
+    resolution: {integrity: sha512-LecyQJfmtaIDmrPtC7XKfyriM0HYMqm0w8LnZDjRL0rxW/VzyETjJW7lKnB+4KCAj4iWqB/4t40ecnjZ1eGLtA==}
     peerDependencies:
-      '@lokalise/api-contracts': '>=7.2.0'
-      '@lokalise/node-core': '>=13.1.0'
-      zod: '>=3.25.56'
+      '@lokalise/api-contracts': '>=9.0.0 <10.0.0'
+      zod: '>=4.0.0'
 
-  '@lokalise/background-jobs-common@18.0.0':
-    resolution: {integrity: sha512-sh4UJk1lvpHG/xUk4xc5oqjfgt++00RVzpDld2/Zi+vu9h7LnME0s2x8mWDIYWai/WNebJRfa2LRiSyXw3VK1w==}
+  '@lokalise/background-jobs-common@19.0.0':
+    resolution: {integrity: sha512-h3fjlagBFwWbw8DVg/nPCCFLeVwNR7KpPvhLv2c+Ezy+qAPQM/Hg+bEpw2jLbYRO9y0Rx3aSF7b/TdWX0dVtgQ==}
+    engines: {node: '>=24.13.1'}
     peerDependencies:
       bullmq: ^5.28.2 || ^6.0.0
       ioredis: ^6.0.0
@@ -448,26 +442,19 @@ packages:
   '@lokalise/biome-config@4.0.0':
     resolution: {integrity: sha512-ShVhPJpEiXcEu+yhusmg6053YP4oHhMa5/Lzm9gPkIElpmGwsnoaclaKPOa9uMZYz2UfynRD3J3PKwts/nl46Q==}
 
-  '@lokalise/error-utils@4.1.0':
-    resolution: {integrity: sha512-+teDtmBfva2+owsEimCsSZP3vmi2hvkji4oKCWgQpwdgPj78suuKw6ZL7ExHhEAXQBXq6PviX60QRUbzSQ5C1A==}
-    engines: {node: '>=24.3.0'}
-    peerDependencies:
-      '@lokalise/node-core': '>=11.0.0'
-
   '@lokalise/errors@2.2.0':
     resolution: {integrity: sha512-ZLwLeNhKHTgFAvokE10CfxkIIK+iPmU1BBpHU2PsHjSkHGZLtnVmMxAVoinYTLC74Lctj8HsviYIHpkQfkOMXg==}
     peerDependencies:
       zod: ^4.0.0
 
-  '@lokalise/fastify-api-contracts@7.0.1':
-    resolution: {integrity: sha512-Mx3lI7N7u08342KcyCuKqAtHSDrIxg+78YCFYVjFbtRnIbImQKpJD7C6aNGBVdG6mIPqNLKuiZeSM52wvjJXqQ==}
+  '@lokalise/fastify-api-contracts@9.0.0':
+    resolution: {integrity: sha512-1iNi4eG/5me/mPGmXi+SecpIfHKlirt5PeugcrRNmYmHlO9Bkx1ZEaqsRgFn1pLhQkQnBd9gHRIVX9qNmXAKWA==}
     peerDependencies:
       '@fastify/sse': '>=0.5.0'
-      '@lokalise/api-contracts': '>=8.0.0'
-      '@lokalise/node-core': '>=13.5.0'
+      '@lokalise/api-contracts': '>=9.0.0 <10.0.0'
       fastify: '>=5.0.0'
       fastify-type-provider-zod: '>=7.0.0'
-      zod: '>=3.25.56'
+      zod: '>=4.0.0'
     peerDependenciesMeta:
       '@fastify/sse':
         optional: true
@@ -475,13 +462,24 @@ packages:
   '@lokalise/id-utils@3.0.1':
     resolution: {integrity: sha512-XgqjroAQi1RAEi2bRvC/7Fc/jM9UpFL1i+Wi1dJLJ0RwwJU/5lNtqv6XnkcHEWIwMTwbGulqvp0yHaZ8biEsaA==}
 
-  '@lokalise/node-core@14.12.0':
-    resolution: {integrity: sha512-4lEfc4m1OtzzEJ3FIEEGiWk4ZTMk6nEMkxD3eAONP1IiU/djHlr0PQiQBIzW9+1dExu2MTotbqS3DN7ZsMStYQ==}
-    peerDependencies:
-      zod: '>=3.25.76 <5.0.0'
-
   '@lokalise/observability@1.1.0':
     resolution: {integrity: sha512-cAOOmyBRIeHRw9a23AkqNNqUSjWW04ih4K9s/rJX4WL0S5heKVmi72G2SACAtnkYO2SHD7E5QcfTVsE3SnvEug==}
+    engines: {node: '>=24.13.1'}
+    peerDependencies:
+      '@bugsnag/node': ^9.1.0
+      '@opentelemetry/api': '>=1.9.0'
+      dd-trace: '>=5.0.0'
+      pino: '>=9.14.0'
+    peerDependenciesMeta:
+      '@bugsnag/node':
+        optional: true
+      '@opentelemetry/api':
+        optional: true
+      dd-trace:
+        optional: true
+
+  '@lokalise/observability@1.2.0':
+    resolution: {integrity: sha512-IOSr1hru72PbHPiQG+g32dWHmDiVOA8JRtqYP1O/YJ90GF+Ut4/ixn381gc+reg7wfkqlKBrDKxK3HRdWABlGA==}
     engines: {node: '>=24.13.1'}
     peerDependencies:
       '@bugsnag/node': ^9.1.0
@@ -501,6 +499,9 @@ packages:
 
   '@lokalise/universal-ts-utils@4.12.0':
     resolution: {integrity: sha512-i2zyMqcug02iuDtuVeFBokZ6S3nFTjM6Nkuisczaxg/CL/O7c2Nl9kZ23jJOkd5xazcLEr5hpIAo2fbSJZM9ew==}
+
+  '@lokalise/universal-ts-utils@4.13.0':
+    resolution: {integrity: sha512-V/edBj28PZXKBtYR1cUgEItjf32dbHP2gKLk1yhHyWMQ8DAxJDvJbT3CRJf0+UnZlnNlXbiam1lhuwYVMkUQYg==}
 
   '@lukeed/ms@2.0.2':
     resolution: {integrity: sha512-9I2Zn6+NJLfaGoz9jN3lpwDgAYvfGeNYdbAIjJOqzs4Tpc+VU3Jqq4IofSUBKajiDS8k9fZIg18/z13mpk1bsA==}
@@ -1325,6 +1326,9 @@ packages:
   light-my-request@6.8.0:
     resolution: {integrity: sha512-5Q8PjoSEdtGIB8fikZsTem5vgRo4F2mR6vUKTDW/H1g6MtAt8e3duQbg/QxL5yzg6BZhor2KOUm3hhWMWLTZwg==}
 
+  light-my-request@6.8.1:
+    resolution: {integrity: sha512-20biUK0HAIPG9BZOK3/4s8uVAkAoi1+qW55lciHZCR0puTWipBgyMPEUjqXDWLjsZeqfO6DGsuwW5eyfsTGtyg==}
+
   lightningcss-android-arm64@1.33.0:
     resolution: {integrity: sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==}
     engines: {node: '>= 12.0.0'}
@@ -1785,10 +1789,6 @@ packages:
   undici-types@7.18.2:
     resolution: {integrity: sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w==}
 
-  undici@8.11.2:
-    resolution: {integrity: sha512-u4UB2/IrKdU6lFxumHmmo1a3fCQO5tzQllRorfoRS63txhrB7xTpSn1PftwC4qEHkOaqP95fCWW4lJzwErwzhQ==}
-    engines: {node: '>=22.19.0'}
-
   undici@8.13.0:
     resolution: {integrity: sha512-mxbeyRlRhHUTWE1zf/FwDOXTKMhE1vMQRz/o2oOir/5fIWsB79TeZrByMkj019EdDuxPg03jprCjFLxLkmxTCQ==}
     engines: {node: '>=22.19.0'}
@@ -2000,8 +2000,10 @@ snapshots:
       error-stack-parser: 2.1.4
       iserror: 0.0.2
       stack-generator: 2.0.10
+    optional: true
 
-  '@bugsnag/cuid@3.2.2': {}
+  '@bugsnag/cuid@3.2.2':
+    optional: true
 
   '@bugsnag/node@9.1.0':
     dependencies:
@@ -2011,8 +2013,10 @@ snapshots:
       iserror: 0.0.2
       pump: 3.0.4
       stack-generator: 2.0.10
+    optional: true
 
-  '@bugsnag/safe-json-stringify@6.1.0': {}
+  '@bugsnag/safe-json-stringify@6.1.0':
+    optional: true
 
   '@changesets/apply-release-plan@8.2.0':
     dependencies:
@@ -2270,24 +2274,25 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@lokalise/api-contracts@8.1.0(zod@4.6.7)':
+  '@lokalise/api-contracts@9.0.2(zod@4.6.7)':
     dependencies:
       zod: 4.6.7
 
-  '@lokalise/backend-http-client@12.2.0(@lokalise/api-contracts@8.1.0(zod@4.6.7))(@lokalise/node-core@14.12.0(zod@4.6.7))(zod@4.6.7)':
+  '@lokalise/backend-http-client@14.0.0(@lokalise/api-contracts@9.0.2(zod@4.6.7))(zod@4.6.7)':
     dependencies:
-      '@lokalise/api-contracts': 8.1.0(zod@4.6.7)
-      '@lokalise/node-core': 14.12.0(zod@4.6.7)
+      '@lokalise/api-contracts': 9.0.2(zod@4.6.7)
+      '@lokalise/errors': 2.2.0(zod@4.6.7)
+      '@lokalise/universal-ts-utils': 4.13.0
       parse-sse: 0.1.0
-      undici: 8.11.2
+      undici: 8.13.0
       zod: 4.6.7
 
-  '@lokalise/background-jobs-common@18.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(bullmq@6.7.10(ioredis@6.0.0))(dd-trace@6.27.0)(ioredis@6.0.0)(pino@10.4.0)(toad-scheduler@4.1.0)(zod@4.6.7)':
+  '@lokalise/background-jobs-common@19.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(bullmq@6.7.10(ioredis@6.0.0))(dd-trace@6.27.0)(ioredis@6.0.0)(pino@10.4.0)(toad-scheduler@4.1.0)(zod@4.6.7)':
     dependencies:
+      '@lokalise/errors': 2.2.0(zod@4.6.7)
       '@lokalise/id-utils': 3.0.1
-      '@lokalise/node-core': 14.12.0(zod@4.6.7)
-      '@lokalise/observability': 1.1.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.27.0)(pino@10.4.0)
-      '@lokalise/universal-ts-utils': 4.12.0
+      '@lokalise/observability': 1.2.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.27.0)(pino@10.4.0)
+      '@lokalise/universal-ts-utils': 4.13.0
       bullmq: 6.7.10(ioredis@6.0.0)
       ioredis: 6.0.0
       pino: 10.4.0
@@ -2303,23 +2308,17 @@ snapshots:
 
   '@lokalise/biome-config@4.0.0': {}
 
-  '@lokalise/error-utils@4.1.0(@lokalise/node-core@14.12.0(zod@4.6.7))':
-    dependencies:
-      '@bugsnag/node': 9.1.0
-      '@lokalise/node-core': 14.12.0(zod@4.6.7)
-      pino-std-serializers: 7.1.0
-
   '@lokalise/errors@2.2.0(zod@4.6.7)':
     dependencies:
       zod: 4.6.7
 
-  '@lokalise/fastify-api-contracts@7.0.1(@fastify/sse@0.6.2(fastify@5.12.8))(@lokalise/api-contracts@8.1.0(zod@4.6.7))(@lokalise/node-core@14.12.0(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.9.5)(fastify@5.12.8)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.8)(zod@4.6.7)':
+  '@lokalise/fastify-api-contracts@9.0.0(@fastify/sse@0.6.2(fastify@5.12.8))(@lokalise/api-contracts@9.0.2(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.9.5)(fastify@5.12.8)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.8)(zod@4.6.7)':
     dependencies:
-      '@lokalise/api-contracts': 8.1.0(zod@4.6.7)
-      '@lokalise/node-core': 14.12.0(zod@4.6.7)
+      '@lokalise/api-contracts': 9.0.2(zod@4.6.7)
+      '@lokalise/errors': 2.2.0(zod@4.6.7)
       fastify: 5.12.8
       fastify-type-provider-zod: 7.0.0(@fastify/swagger@9.9.5)(fastify@5.12.8)(openapi-types@12.1.3)(zod@4.6.7)
-      light-my-request: 6.8.0
+      light-my-request: 6.8.1
       negotiator: 1.1.0
       zod: 4.6.7
     optionalDependencies:
@@ -2331,15 +2330,18 @@ snapshots:
       ulidx: 2.4.1
       uuidv7: 1.2.1
 
-  '@lokalise/node-core@14.12.0(zod@4.6.7)':
+  '@lokalise/observability@1.1.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.27.0)(pino@10.4.0)':
     dependencies:
-      dot-prop: 6.0.1
       pino: 10.4.0
       pino-pretty: 13.2.0
-      tslib: 2.8.1
-      zod: 4.6.7
+      safe-stable-stringify: 3.0.1
+      toad-cache: 3.7.4
+    optionalDependencies:
+      '@bugsnag/node': 9.1.0
+      '@opentelemetry/api': 1.9.1
+      dd-trace: 6.27.0
 
-  '@lokalise/observability@1.1.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.27.0)(pino@10.4.0)':
+  '@lokalise/observability@1.2.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.27.0)(pino@10.4.0)':
     dependencies:
       pino: 10.4.0
       pino-pretty: 13.2.0
@@ -2353,6 +2355,8 @@ snapshots:
   '@lokalise/tsconfig@3.1.0': {}
 
   '@lokalise/universal-ts-utils@4.12.0': {}
+
+  '@lokalise/universal-ts-utils@4.13.0': {}
 
   '@lukeed/ms@2.0.2': {}
 
@@ -2784,7 +2788,8 @@ snapshots:
     optionalDependencies:
       ioredis: 6.0.0
 
-  byline@5.0.0: {}
+  byline@5.0.0:
+    optional: true
 
   cac@7.1.1: {}
 
@@ -2856,6 +2861,7 @@ snapshots:
   error-stack-parser@2.1.4:
     dependencies:
       stackframe: 1.3.4
+    optional: true
 
   es-module-lexer@2.3.1: {}
 
@@ -3018,7 +3024,8 @@ snapshots:
 
   is-obj@2.0.0: {}
 
-  iserror@0.0.2: {}
+  iserror@0.0.2:
+    optional: true
 
   istanbul-lib-coverage@3.2.2: {}
 
@@ -3067,6 +3074,13 @@ snapshots:
   layerr@3.0.0: {}
 
   light-my-request@6.8.0:
+    dependencies:
+      '@fastify/deepmerge': 3.2.2
+      cookie: 2.0.1
+      process-warning: 5.1.1
+      set-cookie-parser: 3.1.3
+
+  light-my-request@6.8.1:
     dependencies:
       '@fastify/deepmerge': 3.2.2
       cookie: 2.0.1
@@ -3418,10 +3432,12 @@ snapshots:
   stack-generator@2.0.10:
     dependencies:
       stackframe: 1.3.4
+    optional: true
 
   stackback@0.0.2: {}
 
-  stackframe@1.3.4: {}
+  stackframe@1.3.4:
+    optional: true
 
   standard-as-callback@2.1.0: {}
 
@@ -3491,8 +3507,6 @@ snapshots:
       layerr: 3.0.0
 
   undici-types@7.18.2: {}
-
-  undici@8.11.2: {}
 
   undici@8.13.0: {}
 

@@ -8,7 +8,6 @@ import {
   InternalError as LokaliseInternalError,
   PublicError,
 } from '@lokalise/errors'
-import { InternalError, PublicNonRecoverableError } from '@lokalise/node-core'
 import type { ErrorReport } from '@lokalise/observability'
 import { type FastifyInstance, fastify, type RouteHandlerMethod } from 'fastify'
 import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod'
@@ -119,12 +118,7 @@ describe('errorHandler', () => {
   it('can override response resolution', async () => {
     app = await initApp(
       () => {
-        throw new PublicNonRecoverableError({
-          message: 'Auth failed',
-          errorCode: 'AUTH_FAILED',
-          httpStatusCode: 401,
-          details: { someDetails: 'details' },
-        })
+        throw new Error('Auth failed')
       },
       {
         resolveResponseObject: (error: FreeformRecord) => {
@@ -194,11 +188,7 @@ describe('errorHandler', () => {
       (req) => {
         warnSpy = vitest.spyOn(req.log, 'warn')
         errorSpy = vitest.spyOn(req.log, 'error')
-        throw new PublicNonRecoverableError({
-          message: 'Payload too large',
-          errorCode: 'PAYLOAD_TOO_LARGE',
-          httpStatusCode: 413,
-        })
+        throw new ProjectNotFoundError('project-1')
       },
       {
         errorReporter: {
@@ -211,7 +201,7 @@ describe('errorHandler', () => {
 
     const response = await app.inject().get('/').end()
 
-    expect(response.statusCode).toBe(413)
+    expect(response.statusCode).toBe(404)
     expect(warnSpy!.mock.calls).toHaveLength(0)
     expect(errorSpy!.mock.calls).toHaveLength(0)
     expect(reports).toHaveLength(0)
@@ -222,10 +212,7 @@ describe('errorHandler', () => {
     app = await initApp(
       (req) => {
         logSpy = vitest.spyOn(req.log, 'error')
-        throw new InternalError({
-          message: 'Internal error',
-          errorCode: 'INTERNAL',
-        })
+        throw LokaliseInternalError.create({ code: 'INTERNAL', message: 'Internal error' })
       },
       {
         resolveLogObject: (error: unknown) => {
@@ -252,10 +239,7 @@ describe('errorHandler', () => {
 
     app = await initApp(
       () => {
-        throw new InternalError({
-          message: 'Internal error',
-          errorCode: 'INTERNAL',
-        })
+        throw LokaliseInternalError.create({ code: 'INTERNAL', message: 'Internal error' })
       },
       {
         errorReporter: {
@@ -273,7 +257,7 @@ describe('errorHandler', () => {
     const [logEntry] = logs
     expect(logEntry!.error).toMatchObject({
       message: 'Internal error',
-      errorCode: 'INTERNAL',
+      code: 'INTERNAL',
     })
     expect(logEntry!.context).toMatchInlineSnapshot(`
       {
@@ -339,27 +323,6 @@ describe('errorHandler', () => {
     })
     expect(logs[0]!.context).toMatchObject({
       foo: 'Something happened',
-    })
-  })
-
-  it('responds with AUTH_FAILED in case of internal auth failed error', async () => {
-    app = await initApp(() => {
-      throw new PublicNonRecoverableError({
-        message: 'Auth failed',
-        errorCode: 'AUTH_FAILED',
-        httpStatusCode: 401,
-        details: { someDetails: 'details' },
-      })
-    })
-
-    const response = await app.inject().get('/').end()
-
-    expect(response.statusCode).toBe(401)
-    expect(response.json()).toEqual({
-      message: 'Auth failed',
-      code: 'AUTH_FAILED',
-      errorCode: 'AUTH_FAILED',
-      details: { someDetails: 'details' },
     })
   })
 
@@ -549,25 +512,6 @@ describe('errorHandler', () => {
     },
   )
 
-  it('returns 500 for InternalError', async () => {
-    app = await initApp(() => {
-      throw new InternalError({
-        message: 'Auth failed',
-        details: { userId: 4 },
-        errorCode: 'INT_ERR',
-      })
-    })
-
-    const response = await app.inject().get('/').end()
-
-    expect(response.statusCode).toBe(500)
-    expect(response.json()).toEqual({
-      code: 'INTERNAL_SERVER_ERROR',
-      errorCode: 'INTERNAL_SERVER_ERROR',
-      message: 'Internal server error',
-    })
-  })
-
   describe('@lokalise/errors', () => {
     it('responds with httpStatusCode and toPayload() for a PublicError with details', async () => {
       const reports: ErrorReport[] = []
@@ -726,38 +670,6 @@ describe('errorHandler', () => {
       })
     })
 
-    it('keeps the cause chain for a consumer class named InternalError', async () => {
-      // node-core's isInternalError also matches on `error.name === 'InternalError'`; this class must still be
-      // logged through the @lokalise/errors branch.
-      class InternalError extends LokaliseInternalError.from('MY_CODE')<{ a: number }> {}
-      let errorSpy: MockInstance | undefined
-
-      app = await initApp((req) => {
-        errorSpy = vitest.spyOn(req.log, 'error')
-        throw new InternalError({
-          message: 'shadowed',
-          details: { a: 1 },
-          cause: new Error('root cause'),
-        })
-      })
-
-      const response = await app.inject().get('/').end()
-
-      expect(response.statusCode).toBe(500)
-      expect(errorSpy!.mock.calls).toHaveLength(1)
-      expect(errorSpy!.mock.calls[0]).toEqual([
-        {
-          msg: 'shadowed',
-          err: expect.objectContaining({
-            name: 'InternalError',
-            code: 'MY_CODE',
-            details: { a: 1 },
-            cause: expect.objectContaining({ message: 'root cause' }),
-          }),
-        },
-      ])
-    })
-
     it('masks an InternalError created with InternalError.create as a 500, reports it and logs it without cause', async () => {
       const reports: ErrorReport[] = []
       let errorSpy: MockInstance | undefined
@@ -912,10 +824,7 @@ describe('errorHandler on SSE routes', () => {
       async (_, reply) => {
         await reply.sse.send({ event: 'start', data: 'started' })
         reply.sse.keepAlive()
-        throw new InternalError({
-          message: 'Internal error',
-          errorCode: 'INTERNAL',
-        })
+        throw LokaliseInternalError.create({ code: 'INTERNAL', message: 'Internal error' })
       },
       {
         errorReporter: {
@@ -946,7 +855,7 @@ describe('errorHandler on SSE routes', () => {
       expect.objectContaining({
         error: expect.objectContaining({
           message: 'Internal error',
-          errorCode: 'INTERNAL',
+          code: 'INTERNAL',
         }),
       }),
     ])
@@ -1006,25 +915,6 @@ describe('errorHandler on SSE routes', () => {
 })
 
 describe('defaultResolveResponseObject', () => {
-  it('maps PublicNonRecoverableError to its own status code and payload', () => {
-    const error = new PublicNonRecoverableError({
-      message: 'Conflicting state',
-      errorCode: 'CONFLICT',
-      httpStatusCode: 409,
-      details: { entityId: '1' },
-    })
-
-    expect(defaultResolveResponseObject(error)).toEqual({
-      statusCode: 409,
-      payload: {
-        message: 'Conflicting state',
-        code: 'CONFLICT',
-        errorCode: 'CONFLICT',
-        details: { entityId: '1' },
-      },
-    })
-  })
-
   it('maps a @lokalise/errors PublicError to httpStatusCode and toPayload()', () => {
     const conflictErrorDefinition = definePublicError({
       code: 'PROJECT_ALREADY_EXISTS',

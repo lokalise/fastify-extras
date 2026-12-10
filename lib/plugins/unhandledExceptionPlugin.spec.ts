@@ -1,4 +1,4 @@
-import type { ErrorReport } from '@lokalise/error-utils'
+import type { ErrorReport } from '@lokalise/observability'
 import { fastify, type RouteHandlerMethod } from 'fastify'
 import { beforeEach, describe, expect, it, vitest } from 'vitest'
 
