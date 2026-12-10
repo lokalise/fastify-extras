@@ -20,10 +20,9 @@ import { isNodeCorePublicError } from './nodeCoreErrors.ts'
 export type FreeformRecord = Record<string, any>
 
 /**
- * Codes for a token the caller sent that cannot be accepted. The `FAST_JWT_*` ones are the fast-jwt errors
- * that `@fastify/jwt` passes on as they are, as plain errors without a status code. The other fast-jwt codes
- * (invalid option, missing or unfetchable key, sign or verify failure) describe the JWT setup of the app
- * and are not listed, so they stay a 500.
+ * Token errors answered with 401 and the fixed message "Authorization token is invalid". Includes the fast-jwt
+ * codes that `@fastify/jwt` passes on unwrapped. The fast-jwt codes about the JWT setup of the app must stay
+ * out of this set, so they remain a reported 500.
  */
 const invalidTokenErrors = new Set([
   'FST_JWT_AUTHORIZATION_TOKEN_INVALID',

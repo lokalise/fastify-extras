@@ -471,20 +471,28 @@ describe('errorHandler', () => {
     'FAST_JWT_MALFORMED',
     'FAST_JWT_INACTIVE',
     'FAST_JWT_INVALID_CRIT_HEADER',
-  ])('responds with 401 for a fast-jwt error about the token of the caller (%s)', async (code) => {
-    app = await initApp(() => {
-      throw Object.assign(new Error('The token is not acceptable'), { code })
-    })
+  ])(
+    'responds with 401 and does not report a fast-jwt error about the token of the caller (%s)',
+    async (code) => {
+      const reports: ErrorReport[] = []
+      app = await initApp(
+        () => {
+          throw Object.assign(new Error('The token is not acceptable'), { code })
+        },
+        { errorReporter: { report: (report) => reports.push(report) } },
+      )
 
-    const response = await app.inject().get('/').end()
+      const response = await app.inject().get('/').end()
 
-    expect(response.statusCode).toBe(401)
-    expect(response.json()).toEqual({
-      message: 'Authorization token is invalid',
-      code: 'AUTH_FAILED',
-      errorCode: 'AUTH_FAILED',
-    })
-  })
+      expect(response.statusCode).toBe(401)
+      expect(response.json()).toEqual({
+        message: 'Authorization token is invalid',
+        code: 'AUTH_FAILED',
+        errorCode: 'AUTH_FAILED',
+      })
+      expect(reports).toHaveLength(0)
+    },
+  )
 
   it.each([
     'FAST_JWT_INVALID_OPTION',
@@ -498,7 +506,7 @@ describe('errorHandler', () => {
       const reports: ErrorReport[] = []
       app = await initApp(
         () => {
-          throw Object.assign(new Error('The key option is missing'), { code })
+          throw Object.assign(new Error('The JWT setup is broken'), { code })
         },
         { errorReporter: { report: (report) => reports.push(report) } },
       )
