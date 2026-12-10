@@ -26,13 +26,6 @@ export {
 } from './plugins/amplitude/amplitudePlugin.ts'
 export { FakeAmplitude } from './plugins/amplitude/FakeAmplitude.ts'
 export * from './plugins/api-visibility/index.ts'
-export type { BugsnagConfig, ErrorReport } from './plugins/bugsnagPlugin.ts'
-export {
-  addFeatureFlag,
-  bugsnagErrorReporter,
-  bugsnagPlugin,
-  reportErrorToBugsnag,
-} from './plugins/bugsnagPlugin.ts'
 export type { QueueDiscoverer } from './plugins/bull-mq-metrics/queueDiscoverers.ts'
 export {
   BackgroundJobsBasedQueueDiscoverer,
