@@ -18,10 +18,28 @@ import type { AnyFastifyInstance } from '../plugins/pluginsCommon.ts'
 // biome-ignore lint/suspicious/noExplicitAny: free-form record, value types are up to the caller
 export type FreeformRecord = Record<string, any>
 
+/**
+ * Token errors answered with 401 and the fixed message "Authorization token is invalid". Includes the fast-jwt
+ * codes that `@fastify/jwt` passes on unwrapped. The fast-jwt codes about the JWT setup of the app must stay
+ * out of this set, so they remain a reported 500.
+ */
+const invalidTokenErrors = new Set([
+  'FST_JWT_AUTHORIZATION_TOKEN_INVALID',
+  'FAST_JWT_INVALID_TYPE',
+  'FAST_JWT_INVALID_ALGORITHM',
+  'FAST_JWT_INVALID_CLAIM_TYPE',
+  'FAST_JWT_INVALID_PAYLOAD',
+  'FAST_JWT_MALFORMED',
+  'FAST_JWT_INACTIVE',
+  'FAST_JWT_INVALID_CRIT_HEADER',
+])
+
 const knownAuthErrors = new Set([
   'FST_JWT_NO_AUTHORIZATION_IN_HEADER',
+  'FST_JWT_BAD_REQUEST',
   'FST_JWT_AUTHORIZATION_TOKEN_EXPIRED',
-  'FST_JWT_AUTHORIZATION_TOKEN_INVALID',
+  'FAST_JWT_MISSING_SIGNATURE',
+  ...invalidTokenErrors,
 ])
 
 export type ErrorResponseObject = {
@@ -105,10 +123,9 @@ export function defaultResolveResponseObject(error: FreeformRecord): ErrorRespon
 
   if (isStandardizedError(error)) {
     if (knownAuthErrors.has(error.code)) {
-      const message =
-        error.code === 'FST_JWT_AUTHORIZATION_TOKEN_INVALID'
-          ? 'Authorization token is invalid'
-          : error.message
+      const message = invalidTokenErrors.has(error.code)
+        ? 'Authorization token is invalid'
+        : error.message
 
       return {
         statusCode: 401,
