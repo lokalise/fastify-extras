@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@amplitude/analytics-node':
         specifier: ^1.5.7
-        version: 1.6.0
+        version: 1.6.2
       '@fastify/error':
         specifier: ^5.0.0
         version: 5.0.0
@@ -138,11 +138,11 @@ packages:
   '@amplitude/analytics-connector@1.7.0':
     resolution: {integrity: sha512-HTnunOzcN+CdJUxdaim3E/CA5xbYRng4rpYvobjzl2ud2BXtpJdRnGuVmPKskYYyUTkz7X6QIOQPYlAgcGaWcg==}
 
-  '@amplitude/analytics-core@2.65.0':
-    resolution: {integrity: sha512-MZVsEOKonfxiGDhqN9sdjHExAoVb7oq61g5vIhsm6WI33pURXUFqsXs4wr6OdROFfJJsBKEg2+rll1dIFVRuKQ==}
+  '@amplitude/analytics-core@2.67.0':
+    resolution: {integrity: sha512-KlDahwFOIT7G3rnn+1+R5QwZSWoS+2+EbNCpoSqpwhprCfJNlKmBdI5KGKt6n4VhaWXBmMgMp5jo/M02Td788w==}
 
-  '@amplitude/analytics-node@1.6.0':
-    resolution: {integrity: sha512-p1Noqv82fwSnpnKejSkslx9bd2+BUzlPdpiiqnhw1iXQl5w15p7Fzw64C8VhMgzWzB2kAxGamuH0k6HmARRe9A==}
+  '@amplitude/analytics-node@1.6.2':
+    resolution: {integrity: sha512-LVSAffraCVcIn+5UXeIUYzcCdTsXbg7BTOJjZqqx3Q2KDbgizWSioBk08NLIE02Fl8DhXtf7llL0FTkjA/UITQ==}
 
   '@amplitude/analytics-types@2.11.1':
     resolution: {integrity: sha512-wFEgb0t99ly2uJKm5oZ28Lti0Kh5RecR5XBkwfUpDzn84IoCIZ8GJTsMw/nThu8FZFc7xFDA4UAt76zhZKrs9A==}
@@ -1897,7 +1897,7 @@ snapshots:
 
   '@amplitude/analytics-connector@1.7.0': {}
 
-  '@amplitude/analytics-core@2.65.0':
+  '@amplitude/analytics-core@2.67.0':
     dependencies:
       '@amplitude/analytics-connector': 1.7.0
       '@types/zen-observable': 0.8.3
@@ -1905,9 +1905,9 @@ snapshots:
       tslib: 2.9.1
       zen-observable: 0.10.0
 
-  '@amplitude/analytics-node@1.6.0':
+  '@amplitude/analytics-node@1.6.2':
     dependencies:
-      '@amplitude/analytics-core': 2.65.0
+      '@amplitude/analytics-core': 2.67.0
       tslib: 2.9.1
 
   '@amplitude/analytics-types@2.11.1': {}
