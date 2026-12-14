@@ -19,7 +19,7 @@ importers:
         version: 10.2.1
       '@lokalise/universal-ts-utils':
         specifier: ^4.12.0
-        version: 4.12.0
+        version: 4.13.0
       '@prometheus-io/client':
         specifier: ^0.16.1
         version: 0.16.1
@@ -487,9 +487,6 @@ packages:
 
   '@lokalise/tsconfig@3.1.0':
     resolution: {integrity: sha512-ynvdBlAYEV77EpBImC0XHnTgkwX8eQhYbGmz6NimlIBkF9SHaVKEuK58dyV4ADxxhXyYEPmnDzAqlDB9IAEf1w==}
-
-  '@lokalise/universal-ts-utils@4.12.0':
-    resolution: {integrity: sha512-i2zyMqcug02iuDtuVeFBokZ6S3nFTjM6Nkuisczaxg/CL/O7c2Nl9kZ23jJOkd5xazcLEr5hpIAo2fbSJZM9ew==}
 
   '@lokalise/universal-ts-utils@4.13.0':
     resolution: {integrity: sha512-V/edBj28PZXKBtYR1cUgEItjf32dbHP2gKLk1yhHyWMQ8DAxJDvJbT3CRJf0+UnZlnNlXbiam1lhuwYVMkUQYg==}
@@ -2316,8 +2313,6 @@ snapshots:
       dd-trace: 6.28.0
 
   '@lokalise/tsconfig@3.1.0': {}
-
-  '@lokalise/universal-ts-utils@4.12.0': {}
 
   '@lokalise/universal-ts-utils@4.13.0': {}
 
