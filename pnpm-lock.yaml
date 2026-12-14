@@ -28,7 +28,7 @@ importers:
         version: 1.82.1
       '@splitsoftware/splitio':
         specifier: ^11.12.0
-        version: 11.12.1
+        version: 11.12.2
       '@supercharge/promise-pool':
         specifier: ^3.2.0
         version: 3.3.0
@@ -851,8 +851,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@rolldown/pluginutils@1.1.1':
-    resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
+  '@rolldown/pluginutils@1.1.2':
+    resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
   '@scalar/client-side-rendering@0.4.22':
     resolution: {integrity: sha512-7neipw+9bwNzHtEChMlFJkTFCKFbRg8W88MsWJBYH+wHhO6za/DzNu+sPdz0d+v85EMBKi/akoXgsZdya8vF7w==}
@@ -882,16 +882,16 @@ packages:
     resolution: {integrity: sha512-ep4aZE96geACbUjIyx+jr7QCouCs4FUZjVnHrDPYqGQX93LeVyy0K93dtDkb0IDEqyC3iSNF2t0SUhCR2KcQdw==}
     engines: {node: '>=20'}
 
-  '@splitsoftware/splitio-commons@2.13.1':
-    resolution: {integrity: sha512-eH4o+5N9gF51Z8lnbJWaVjTDexNVovWNVT5eAU6B9SCWdbSpsFIF51zaKe9ke7OJl5nxg8DEJRWKmF4CvW2kEg==}
+  '@splitsoftware/splitio-commons@2.13.2':
+    resolution: {integrity: sha512-0lFvJO8y+55Org4nTUytjGCciB+F3JK2C+f4a3jcugJ46IoERfr0HkIMBTnFsivBmbj4NtS8w+hmWMtZQbYINA==}
     peerDependencies:
       ioredis: ^4.28.0 || ^5.0.0 || ^6.0.0
     peerDependenciesMeta:
       ioredis:
         optional: true
 
-  '@splitsoftware/splitio@11.12.1':
-    resolution: {integrity: sha512-jQ6mVgVfc0CzYUgkhMSbDCBQ7I1KJNZm6slnVmhw3//AL2t/iiSGXqWEV7wIn7LsvcvnsHDu9ykv/4oMu/IP/w==}
+  '@splitsoftware/splitio@11.12.2':
+    resolution: {integrity: sha512-vpj76ru7bzg1YAJM+TRMagcdd+6pugnEyTTwUOQkUn4Aoffo2A4uPVjAFfn9ledwr5nFfjrZS/a76tE3aufotw==}
     engines: {node: '>=14.0.0'}
 
   '@standard-schema/spec@1.1.0':
@@ -1110,10 +1110,6 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  dot-prop@6.0.1:
-    resolution: {integrity: sha512-tE7ztYzXHIeyvc7N+hR3oi7FIbf/NIjVP9hmAt3yMXzrQ072/fpjGLx2GxNxGxUl5V73MEqYzioOMoVhGMJ5cA==}
-    engines: {node: '>=10'}
-
   ecdsa-sig-formatter@1.0.11:
     resolution: {integrity: sha512-nagl3RYrbNv6kQkeJIpt6NJZy8twLB/2vtz6yN9Z4vRKHN4/QZJIEbqohALSgwKdnksuY3k5Addp5lg8sVoVcQ==}
 
@@ -1271,10 +1267,6 @@ packages:
     resolution: {integrity: sha512-i2R6zNFDwgEHJyQUtJEk0XFi1i0dPFn/oqjK3/vPCcDeJvW5NQ83V8QbicfF1SupOaB0h8ntgBC2YiE7dfyctQ==}
     engines: {node: '>=4'}
 
-  is-obj@2.0.0:
-    resolution: {integrity: sha512-drqDG3cbczxxEJRoOXcOjtdp1J/lyp1mNn0xaznRs8+muBhgQcrnbspox5X5fOw0HnMnbfDzvnEMEtqDEJEo8w==}
-    engines: {node: '>=8'}
-
   iserror@0.0.2:
     resolution: {integrity: sha512-oKGGrFVaWwETimP3SiWwjDeY27ovZoyZPHtxblC4hCq9fXxed/jasx+ATWFFjCVSRZng8VTMsN1nDnGo6zMBSw==}
 
@@ -1300,8 +1292,8 @@ packages:
   js-tokens@10.0.0:
     resolution: {integrity: sha512-lM/UBzQmfJRo9ABXbPWemivdCW8V2G8FHaHdypQaIy523snUjog0W71ayWXTjiR+ixeMyVHN2XcpnTd/liPg/Q==}
 
-  js-yaml@4.3.2:
-    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   json-schema-ref-resolver@3.0.1:
@@ -1764,9 +1756,6 @@ packages:
     resolution: {integrity: sha512-133O+10nJmVI8w5xeVZPEv5PIrv7iaUae07wv1aH8XJH95Ur6YIhWAPhPyP1YPlbPS9fCVcNIZTu7m8urRVF0A==}
     engines: {node: '>=14.13.1'}
 
-  tslib@2.8.1:
-    resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
-
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
@@ -2172,7 +2161,7 @@ snapshots:
 
   '@datadog/wasm-js-rewriter@5.0.4':
     dependencies:
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       lru-cache: 7.18.3
       module-details-from-path: 1.0.4
       node-gyp-build: 4.8.4
@@ -2576,7 +2565,7 @@ snapshots:
   '@rolldown/binding-win32-x64-msvc@1.2.19':
     optional: true
 
-  '@rolldown/pluginutils@1.1.1': {}
+  '@rolldown/pluginutils@1.1.2': {}
 
   '@scalar/client-side-rendering@0.4.22':
     dependencies:
@@ -2617,21 +2606,21 @@ snapshots:
 
   '@scalar/validation@0.6.9': {}
 
-  '@splitsoftware/splitio-commons@2.13.1(ioredis@6.0.0)':
+  '@splitsoftware/splitio-commons@2.13.2(ioredis@6.0.0)':
     dependencies:
       '@types/node': 24.13.3
-      tslib: 2.8.1
+      tslib: 2.9.1
     optionalDependencies:
       ioredis: 6.0.0
 
-  '@splitsoftware/splitio@11.12.1':
+  '@splitsoftware/splitio@11.12.2':
     dependencies:
-      '@splitsoftware/splitio-commons': 2.13.1(ioredis@6.0.0)
+      '@splitsoftware/splitio-commons': 2.13.2(ioredis@6.0.0)
       bloom-filters: 3.0.4
       ioredis: 6.0.0
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       node-fetch: 2.7.0
-      tslib: 2.8.1
+      tslib: 2.9.1
       unfetch: 4.2.0
     transitivePeerDependencies:
       - encoding
@@ -2846,10 +2835,6 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  dot-prop@6.0.1:
-    dependencies:
-      is-obj: 2.0.0
-
   ecdsa-sig-formatter@1.0.11:
     dependencies:
       safe-buffer: 5.2.1
@@ -3022,8 +3007,6 @@ snapshots:
 
   is-buffer@2.0.5: {}
 
-  is-obj@2.0.0: {}
-
   iserror@0.0.2:
     optional: true
 
@@ -3046,7 +3029,7 @@ snapshots:
 
   js-tokens@10.0.0: {}
 
-  js-yaml@4.3.2:
+  js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
 
@@ -3365,7 +3348,7 @@ snapshots:
   rolldown@1.2.19:
     dependencies:
       '@oxc-project/types': 0.156.0
-      '@rolldown/pluginutils': 1.1.1
+      '@rolldown/pluginutils': 1.1.2
     optionalDependencies:
       '@rolldown/binding-android-arm-eabi': 1.2.19
       '@rolldown/binding-android-arm64': 1.2.19
@@ -3489,8 +3472,6 @@ snapshots:
   tr46@0.0.3: {}
 
   ts-deepmerge@8.0.0: {}
-
-  tslib@2.8.1: {}
 
   tslib@2.9.1: {}
 
