@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@amplitude/analytics-node':
         specifier: ^1.5.7
-        version: 1.6.0
+        version: 1.6.2
       '@fastify/error':
         specifier: ^4.2.0
         version: 4.3.0
@@ -138,11 +138,11 @@ packages:
   '@amplitude/analytics-connector@1.7.0':
     resolution: {integrity: sha512-HTnunOzcN+CdJUxdaim3E/CA5xbYRng4rpYvobjzl2ud2BXtpJdRnGuVmPKskYYyUTkz7X6QIOQPYlAgcGaWcg==}
 
-  '@amplitude/analytics-core@2.65.0':
-    resolution: {integrity: sha512-MZVsEOKonfxiGDhqN9sdjHExAoVb7oq61g5vIhsm6WI33pURXUFqsXs4wr6OdROFfJJsBKEg2+rll1dIFVRuKQ==}
+  '@amplitude/analytics-core@2.67.0':
+    resolution: {integrity: sha512-KlDahwFOIT7G3rnn+1+R5QwZSWoS+2+EbNCpoSqpwhprCfJNlKmBdI5KGKt6n4VhaWXBmMgMp5jo/M02Td788w==}
 
-  '@amplitude/analytics-node@1.6.0':
-    resolution: {integrity: sha512-p1Noqv82fwSnpnKejSkslx9bd2+BUzlPdpiiqnhw1iXQl5w15p7Fzw64C8VhMgzWzB2kAxGamuH0k6HmARRe9A==}
+  '@amplitude/analytics-node@1.6.2':
+    resolution: {integrity: sha512-LVSAffraCVcIn+5UXeIUYzcCdTsXbg7BTOJjZqqx3Q2KDbgizWSioBk08NLIE02Fl8DhXtf7llL0FTkjA/UITQ==}
 
   '@amplitude/analytics-types@2.11.1':
     resolution: {integrity: sha512-wFEgb0t99ly2uJKm5oZ28Lti0Kh5RecR5XBkwfUpDzn84IoCIZ8GJTsMw/nThu8FZFc7xFDA4UAt76zhZKrs9A==}
@@ -851,8 +851,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@rolldown/pluginutils@1.1.1':
-    resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
+  '@rolldown/pluginutils@1.1.2':
+    resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
   '@scalar/client-side-rendering@0.4.22':
     resolution: {integrity: sha512-7neipw+9bwNzHtEChMlFJkTFCKFbRg8W88MsWJBYH+wHhO6za/DzNu+sPdz0d+v85EMBKi/akoXgsZdya8vF7w==}
@@ -1110,10 +1110,6 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  dot-prop@6.0.1:
-    resolution: {integrity: sha512-tE7ztYzXHIeyvc7N+hR3oi7FIbf/NIjVP9hmAt3yMXzrQ072/fpjGLx2GxNxGxUl5V73MEqYzioOMoVhGMJ5cA==}
-    engines: {node: '>=10'}
-
   ecdsa-sig-formatter@1.0.11:
     resolution: {integrity: sha512-nagl3RYrbNv6kQkeJIpt6NJZy8twLB/2vtz6yN9Z4vRKHN4/QZJIEbqohALSgwKdnksuY3k5Addp5lg8sVoVcQ==}
 
@@ -1270,10 +1266,6 @@ packages:
   is-buffer@2.0.5:
     resolution: {integrity: sha512-i2R6zNFDwgEHJyQUtJEk0XFi1i0dPFn/oqjK3/vPCcDeJvW5NQ83V8QbicfF1SupOaB0h8ntgBC2YiE7dfyctQ==}
     engines: {node: '>=4'}
-
-  is-obj@2.0.0:
-    resolution: {integrity: sha512-drqDG3cbczxxEJRoOXcOjtdp1J/lyp1mNn0xaznRs8+muBhgQcrnbspox5X5fOw0HnMnbfDzvnEMEtqDEJEo8w==}
-    engines: {node: '>=8'}
 
   iserror@0.0.2:
     resolution: {integrity: sha512-oKGGrFVaWwETimP3SiWwjDeY27ovZoyZPHtxblC4hCq9fXxed/jasx+ATWFFjCVSRZng8VTMsN1nDnGo6zMBSw==}
@@ -1920,7 +1912,7 @@ snapshots:
 
   '@amplitude/analytics-connector@1.7.0': {}
 
-  '@amplitude/analytics-core@2.65.0':
+  '@amplitude/analytics-core@2.67.0':
     dependencies:
       '@amplitude/analytics-connector': 1.7.0
       '@types/zen-observable': 0.8.3
@@ -1928,9 +1920,9 @@ snapshots:
       tslib: 2.9.1
       zen-observable: 0.10.0
 
-  '@amplitude/analytics-node@1.6.0':
+  '@amplitude/analytics-node@1.6.2':
     dependencies:
-      '@amplitude/analytics-core': 2.65.0
+      '@amplitude/analytics-core': 2.67.0
       tslib: 2.9.1
 
   '@amplitude/analytics-types@2.11.1': {}
@@ -2576,7 +2568,7 @@ snapshots:
   '@rolldown/binding-win32-x64-msvc@1.2.19':
     optional: true
 
-  '@rolldown/pluginutils@1.1.1': {}
+  '@rolldown/pluginutils@1.1.2': {}
 
   '@scalar/client-side-rendering@0.4.22':
     dependencies:
@@ -2846,10 +2838,6 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  dot-prop@6.0.1:
-    dependencies:
-      is-obj: 2.0.0
-
   ecdsa-sig-formatter@1.0.11:
     dependencies:
       safe-buffer: 5.2.1
@@ -3021,8 +3009,6 @@ snapshots:
   ipaddr.js@2.5.0: {}
 
   is-buffer@2.0.5: {}
-
-  is-obj@2.0.0: {}
 
   iserror@0.0.2:
     optional: true
@@ -3365,7 +3351,7 @@ snapshots:
   rolldown@1.2.19:
     dependencies:
       '@oxc-project/types': 0.156.0
-      '@rolldown/pluginutils': 1.1.1
+      '@rolldown/pluginutils': 1.1.2
     optionalDependencies:
       '@rolldown/binding-android-arm-eabi': 1.2.19
       '@rolldown/binding-android-arm64': 1.2.19
