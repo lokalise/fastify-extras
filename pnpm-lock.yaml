@@ -71,7 +71,7 @@ importers:
         version: 4.0.0
       '@lokalise/errors':
         specifier: ^2.0.0
-        version: 2.2.0(zod@4.6.7)
+        version: 2.3.0(zod@4.6.7)
       '@lokalise/fastify-api-contracts':
         specifier: ^9.0.0
         version: 9.0.0(@fastify/sse@0.6.2(fastify@5.12.8))(@lokalise/api-contracts@9.0.2(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.9.5)(fastify@5.12.8)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.8)(zod@4.6.7)
@@ -433,8 +433,9 @@ packages:
   '@lokalise/biome-config@4.0.0':
     resolution: {integrity: sha512-ShVhPJpEiXcEu+yhusmg6053YP4oHhMa5/Lzm9gPkIElpmGwsnoaclaKPOa9uMZYz2UfynRD3J3PKwts/nl46Q==}
 
-  '@lokalise/errors@2.2.0':
-    resolution: {integrity: sha512-ZLwLeNhKHTgFAvokE10CfxkIIK+iPmU1BBpHU2PsHjSkHGZLtnVmMxAVoinYTLC74Lctj8HsviYIHpkQfkOMXg==}
+  '@lokalise/errors@2.3.0':
+    resolution: {integrity: sha512-lilaHbn7oxcml0aKeJMEVcxNsUntM971hTRZG0zuzDL/Mpwdf/ZkRavyYjVFGgPJ+SJ1RZTspiAIlvyCJoHndA==}
+    engines: {node: '>=24.13.1'}
     peerDependencies:
       zod: ^4.0.0
 
@@ -2241,7 +2242,7 @@ snapshots:
   '@lokalise/backend-http-client@14.0.0(@lokalise/api-contracts@9.0.2(zod@4.6.7))(zod@4.6.7)':
     dependencies:
       '@lokalise/api-contracts': 9.0.2(zod@4.6.7)
-      '@lokalise/errors': 2.2.0(zod@4.6.7)
+      '@lokalise/errors': 2.3.0(zod@4.6.7)
       '@lokalise/universal-ts-utils': 4.13.0
       parse-sse: 0.1.0
       undici: 8.13.0
@@ -2249,7 +2250,7 @@ snapshots:
 
   '@lokalise/background-jobs-common@19.0.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(bullmq@6.7.10(ioredis@6.0.0))(dd-trace@6.28.0)(ioredis@6.0.0)(pino@10.4.0)(toad-scheduler@4.1.0)(zod@4.6.7)':
     dependencies:
-      '@lokalise/errors': 2.2.0(zod@4.6.7)
+      '@lokalise/errors': 2.3.0(zod@4.6.7)
       '@lokalise/id-utils': 3.0.1
       '@lokalise/observability': 1.2.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.28.0)(pino@10.4.0)
       '@lokalise/universal-ts-utils': 4.13.0
@@ -2268,14 +2269,15 @@ snapshots:
 
   '@lokalise/biome-config@4.0.0': {}
 
-  '@lokalise/errors@2.2.0(zod@4.6.7)':
+  '@lokalise/errors@2.3.0(zod@4.6.7)':
     dependencies:
+      safe-stable-stringify: 3.0.1
       zod: 4.6.7
 
   '@lokalise/fastify-api-contracts@9.0.0(@fastify/sse@0.6.2(fastify@5.12.8))(@lokalise/api-contracts@9.0.2(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.9.5)(fastify@5.12.8)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.8)(zod@4.6.7)':
     dependencies:
       '@lokalise/api-contracts': 9.0.2(zod@4.6.7)
-      '@lokalise/errors': 2.2.0(zod@4.6.7)
+      '@lokalise/errors': 2.3.0(zod@4.6.7)
       fastify: 5.12.8
       fastify-type-provider-zod: 7.0.0(@fastify/swagger@9.9.5)(fastify@5.12.8)(openapi-types@12.1.3)(zod@4.6.7)
       light-my-request: 6.8.1
