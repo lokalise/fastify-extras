@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from 'node:crypto'
+import { hash, timingSafeEqual } from 'node:crypto'
 import type { CommonLogger } from '@lokalise/observability'
 import type { FastifyReply, FastifyRequest, HookHandlerDoneFunction } from 'fastify'
 import { AuthFailedError } from '../errors/publicErrors.ts'
@@ -7,7 +7,7 @@ const BEARER_PREFIX = 'Bearer '
 const BEARER_PREFIX_LENGTH = BEARER_PREFIX.length
 
 // Hashing gives both sides the same length, which timingSafeEqual requires, and hides the token length
-const sha256 = (value: string) => createHash('sha256').update(value).digest()
+const sha256 = (value: string) => hash('sha256', value, 'buffer')
 
 export function createStaticTokenAuthPreHandler(
   configuredSecretToken: string,
