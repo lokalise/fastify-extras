@@ -80,7 +80,7 @@ describe('authPreHandlers', () => {
         .inject()
         .get('/')
         .headers({
-          authorization: 'bearer invalid_token',
+          authorization: 'Bearer invalid_token',
         })
         .end()
       expect(response.statusCode).toBe(401)
@@ -130,7 +130,7 @@ describe('authPreHandlers', () => {
         .inject()
         .get('/developer')
         .headers({
-          authorization: 'Bearer invalid-token',
+          'developer-token': 'Bearer invalid-token',
         })
         .end()
 
