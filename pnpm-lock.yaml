@@ -65,7 +65,7 @@ importers:
         version: 14.0.0(@lokalise/api-contracts@9.1.0(zod@4.6.7))(zod@4.6.7)
       '@lokalise/background-jobs-common':
         specifier: ^19.0.0
-        version: 19.1.1(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(bullmq@6.7.16(ioredis@6.0.0))(dd-trace@6.31.0)(ioredis@6.0.0)(pino@10.4.0)(toad-scheduler@4.1.0)(zod@4.6.7)
+        version: 19.1.1(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(bullmq@6.9.1(ioredis@6.0.0))(dd-trace@6.31.0)(ioredis@6.0.0)(pino@10.4.0)(toad-scheduler@4.1.0)(zod@4.6.7)
       '@lokalise/biome-config':
         specifier: ^4.0.0
         version: 4.0.0
@@ -98,7 +98,7 @@ importers:
         version: 4.1.10(vitest@4.1.10)
       bullmq:
         specifier: ^6.2.0
-        version: 6.7.16(ioredis@6.0.0)
+        version: 6.9.1(ioredis@6.0.0)
       dd-trace:
         specifier: ^6.0.0
         version: 6.31.0
@@ -996,8 +996,8 @@ packages:
     resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
     engines: {node: 20 || >=22}
 
-  bullmq@6.7.16:
-    resolution: {integrity: sha512-No/4SifaI6rMsPj3WAt3chR+kAfAto7EHq5htyxqzXUpxPv4aLurCQA3igus0D/3hIvrzaey2GsuYZuT5Bg97A==}
+  bullmq@6.9.1:
+    resolution: {integrity: sha512-ns6HMRJWsoioGb+MAZ3B8HXxZSv1jpHhmf4fHIyIfFPoshk2bo36qs6UqIM7JKK+yyscjHRxROL5KiP5VGWYCw==}
     engines: {node: '>=14.18.0'}
     peerDependencies:
       bullmq-otel: '>=2.0.0'
@@ -2256,13 +2256,13 @@ snapshots:
       undici: 8.13.0
       zod: 4.6.7
 
-  '@lokalise/background-jobs-common@19.1.1(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(bullmq@6.7.16(ioredis@6.0.0))(dd-trace@6.31.0)(ioredis@6.0.0)(pino@10.4.0)(toad-scheduler@4.1.0)(zod@4.6.7)':
+  '@lokalise/background-jobs-common@19.1.1(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(bullmq@6.9.1(ioredis@6.0.0))(dd-trace@6.31.0)(ioredis@6.0.0)(pino@10.4.0)(toad-scheduler@4.1.0)(zod@4.6.7)':
     dependencies:
       '@lokalise/errors': 2.3.0(zod@4.6.7)
       '@lokalise/id-utils': 3.0.1
       '@lokalise/observability': 1.2.0(@bugsnag/node@9.1.0)(@opentelemetry/api@1.9.1)(dd-trace@6.31.0)(pino@10.4.0)
       '@lokalise/universal-ts-utils': 4.13.0
-      bullmq: 6.7.16(ioredis@6.0.0)
+      bullmq: 6.9.1(ioredis@6.0.0)
       ioredis: 6.0.0
       pino: 10.4.0
       redis-semaphore: 6.0.0(ioredis@6.0.0)
@@ -2732,7 +2732,7 @@ snapshots:
     dependencies:
       balanced-match: 4.0.4
 
-  bullmq@6.7.16(ioredis@6.0.0):
+  bullmq@6.9.1(ioredis@6.0.0):
     dependencies:
       cron-parser: 5.10.7
       msgpackr: 2.1.4
